@@ -119,3 +119,74 @@
   .journal-backlist, .journal-prose .photo-pair { grid-template-columns: minmax(0,1fr) }
   .journal-prose .photo-pair img { aspect-ratio: auto; max-height: 70svh; object-fit: contain; object-position: left }
 }
+
+/* Portrait spread in the archive, with the text and image in a single reading sequence. */
+.journal-prose .portrait-feature {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr);
+  grid-template-areas: "name portrait" "deck portrait" "copy copy";
+  column-gap: clamp(1rem, 3vw, 2.75rem); align-items: start;
+  margin: 2.4em 0; padding: clamp(1.1rem, 3vw, 2.65rem);
+  background: #e8eee2; color: #213e2c;
+}
+.journal-prose .portrait-feature h3 {
+  grid-area: name; align-self: end; margin: 0; padding-top: .5em;
+  font-size: clamp(2.1rem,4.2vw,4.4rem); line-height: .98; font-weight: 300;
+}
+.journal-prose .portrait-deck { grid-area: deck; margin: .8rem 0 0; max-width: 22ch; font-size: clamp(1.2rem,1.8vw,1.55rem); line-height: 1.25 }
+.journal-prose .portrait-feature figure { grid-area: portrait; margin: 0 }
+.portrait-copy { grid-area: copy; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #a9bc9e }
+.portrait-copy p:last-child { margin-bottom: 0 }
+.journal-prose > blockquote { background: #edf1e7; border-left: 2px solid #70906a; padding: clamp(1.2rem,3vw,2.4rem) }
+.journal-prose .photo-pair figcaption { border-top: 1px solid var(--line); padding-top: .55rem }
+.journal-prose .journal-film { margin-block: 2em }
+.reportage-player { position: relative; background: #142b1c; color: white; aspect-ratio: 16 / 9 }
+.reportage-player video { display: block; width: 100%; height: 100%; accent-color: #86a374 }
+.reportage-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 3.8rem; height: 3.8rem;
+  border-radius: 50%; border: 1px solid #fff9; background: #173421cc; color: white;
+  font: inherit; font-size: 1.15rem; cursor: pointer;
+}
+.reportage-play:focus-visible, .review-controls button:focus-visible { outline: 3px solid #bb6f1c; outline-offset: 3px }
+.journal-prose .review-album { margin: 1.5em 0 2em }
+.journal-prose .review-track { list-style: none; margin: 0; padding: 0 }
+.journal-prose .review-track > li { padding: 0; margin: 0 }
+.review-album[data-carousel] .review-track {
+  display: flex; align-items: stretch; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.review-album[data-carousel] .review-track::-webkit-scrollbar { display: none }
+.review-album[data-carousel] .review-track > li { min-width: 0; flex: 0 0 100%; scroll-snap-align: start }
+.journal-prose .voice-card {
+  display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  grid-template-rows: 1fr auto; height: 100%; margin: 0; background: #e8eee2;
+}
+.journal-prose .voice-card img { grid-row: 1 / 3; height: 100%; min-height: 0; object-fit: cover }
+.journal-prose .voice-card blockquote {
+  align-self: center; margin: 0; padding: 1.3rem clamp(1.2rem,2vw,2rem);
+  border: none; font-weight: 300; line-height: 1.25; font-size: clamp(1.3rem,2vw,2rem);
+}
+.journal-prose .voice-card figcaption { display: grid; gap: .2rem; margin: 0; padding: 0 clamp(1.2rem,2vw,2rem) 1.4rem }
+.voice-card figcaption span { font-size: 1.05rem; color: var(--ink) }
+.voice-card figcaption a { width: fit-content; margin-top: .45rem }
+.review-controls { display: flex; gap: .9rem; align-items: center; justify-content: flex-end; margin-top: .7rem }
+.review-controls output { font-variant-numeric: tabular-nums; font-size: .95rem }
+.review-controls button { border: 1px solid #97aa90; border-radius: 50%; background: transparent; color: var(--ink); min-width: 44px; min-height: 44px; font: inherit; cursor: pointer }
+.review-controls button:disabled { opacity: .36; cursor: default }
+@media(max-width: 600px) {
+  .journal-prose .portrait-feature { grid-template-columns: minmax(0,1fr); grid-template-areas: "name" "deck" "portrait" "copy" }
+  .journal-prose .portrait-feature figure { margin-top: 1.2rem }
+  .portrait-feature img { max-height: 65svh; object-fit: contain; object-position: left }
+  .journal-prose .voice-card { grid-template-columns: 5rem minmax(0,1fr); grid-template-rows: auto 1fr; padding: 1.1rem; gap: 1rem }
+  .journal-prose .voice-card img { grid-area: 1/1; aspect-ratio: 3/4; height: auto }
+  .journal-prose .voice-card figcaption { grid-area: 1/2; align-self: center; padding: 0 }
+  .journal-prose .voice-card blockquote { grid-area: 2/1/3/3; align-self: start; padding: 0; font-size: 1.35rem }
+}
+@media(min-width: 1100px) {
+  .journal-prose .portrait-feature {
+    grid-template-columns: minmax(0,1.3fr) minmax(0,.85fr);
+    grid-template-areas: "name portrait" "deck portrait" "copy portrait";
+    margin-inline: -1.4rem -2.8rem;
+  }
+  .portrait-feature figure { align-self: center }
+  .portrait-copy { font-size: 1.1rem }
+}

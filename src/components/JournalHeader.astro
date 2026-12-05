@@ -7,7 +7,7 @@ const words = (item.body ?? '').replace(/<[^>]*>|\]\([^)]+\)/g, ' ').match(/[\p{
 const minutes = Math.max(1, Math.ceil((words?.length ?? 0) / 180));
 ---
 <header class="wrap journal-head">
-  <nav class="journal-trail" aria-label="Хлебные крошки"><a href={local('blog/')}>← Полевой журнал</a></nav>
+  <nav class="journal-trail" aria-label="Хлебные крошки"><a href={local('blog/')}>← Журнал</a></nav>
   <p class="kicker line">{category}</p>
   <h1>{title}</h1>
   <p class="journal-summary">{summary}</p>

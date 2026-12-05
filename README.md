@@ -1,6 +1,6 @@
 # RECOVERY* × VSADU
 
-Сайт об экосадах и восстановительном землепользовании. В основе — реальный сад RECOVERY*, календарь встреч и полевой журнал.
+Сайт об экосадах и восстановительном землепользовании. В основе — реальный сад RECOVERY*, календарь встреч и журнал.
 
 [Открыть сайт на GitHub Pages](https://burovgleb.github.io/recoveryvsadu/) · [Журнал](https://burovgleb.github.io/recoveryvsadu/blog/) · [События](https://burovgleb.github.io/recoveryvsadu/events/)
 

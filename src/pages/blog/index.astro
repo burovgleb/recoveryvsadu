@@ -5,10 +5,10 @@ import {dateLabel, entries, local, media, urlOf} from '../../lib/site';
 import '../../styles/journal.css';
 const [lead, ...items] = await entries('blog');
 ---
-<Base title="Полевой журнал" section="blog/" description="Статьи команды RECOVERY* × VSADU об экосадах, пермакультуре и наблюдении за землёй.">
+<Base title="Журнал" section="blog/" description="Статьи команды RECOVERY* × VSADU об экосадах, пермакультуре и наблюдении за землёй.">
   <section class="wrap journal-intro">
     <a class="journal-trail" href={local()}>← Главная</a>
-    <div><h1 class="display-title">Полевой журнал</h1><p>Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></div>
+    <div><h1 class="display-title">Журнал</h1><p>Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></div>
   </section>
   <section class="wrap listing journal-list" aria-label="Статьи">
     {lead && <a href={urlOf(lead)} class="journal-lead">

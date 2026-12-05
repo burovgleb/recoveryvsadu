@@ -39,7 +39,7 @@ const events = await entries('events');
     <EventDispatch events={events} />
   </section>
   <section class="journal-band"><div class="wrap editorial-section">
-    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2 class="section-title">Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
+    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2 class="section-title">Журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
     <div class="cards">{posts.map(item=><Card item={item}/>)}</div>
   </div></section>
   <script>

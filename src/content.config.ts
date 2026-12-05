@@ -22,6 +22,7 @@ export const collections = {
       authorPhoto: imageFile.optional(),
       authorRole: z.string().trim().min(1).optional(),
       coverSource: z.url().regex(/^https:\/\//).optional(),
+      continuation: z.enum(['events', 'analysis']).default('analysis'),
     }),
   }),
   events: defineCollection({

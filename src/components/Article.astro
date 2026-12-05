@@ -5,6 +5,7 @@ import Card from './Card.astro';
 import JournalHeader from './JournalHeader.astro';
 import ReadingContents from './ReadingContents.astro';
 import FilmPlayback from './FilmPlayback.astro';
+import JournalMedia from './JournalMedia.astro';
 import ArticleBody from './ArticleBody.astro';
 import '../styles/journal.css';
 import {brand, entries, urlOf, local, media, dateLabel, expired, type Entry} from '../lib/site';
@@ -35,11 +36,13 @@ const sectionName = event ? 'События' : 'Журнал';
     <article class:list={['prose', {'journal-prose': blog}]}><ArticleBody><Content/></ArticleBody>
       {source && !legacy && <p class="source"><a href={source}>{event ? 'Материалы встречи' : 'Источник'}</a></p>}
       {event?.data.registration && <a class="button dark registration" data-until={event.data.endDate || date} hidden={expired(event)} href={event.data.registration}>Записаться на встречу</a>}
-      {blog && <footer class="article-end"><a class="underlink" href={local('#journey')}>Как проходит анализ территории ↗</a></footer>}
+      {blog && <footer class="article-end">{blog.data.continuation === 'events'
+        ? <a class="underlink" href={local('events/')}>Встречи и волонтёрские дни в саду ↗</a>
+        : <a class="underlink" href={local('#journey')}>Как проходит анализ территории ↗</a>}</footer>}
     </article>
   </div>
   {related.length>0 && <section class="journal-band"><div class="wrap editorial-section"><div class="section-top"><h2 class="section-title">{event?'Другие встречи':'Читайте также'}</h2><a class="underlink" href={local(item.collection+'/')}>{event?'Все события':'Весь журнал'}</a></div><div class="cards related">{related.map(entry=><Card item={entry}/>)}</div></div></section>}
-  {blog && <FilmPlayback />}
+  {blog && <><FilmPlayback /><JournalMedia /></>}
   <script>
     import { today } from '../lib/day';
     const day = today();
