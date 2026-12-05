@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import EventDispatch from '../components/EventDispatch.astro';
+import {entries, media, local} from '../lib/site';
+const posts = (await entries('blog')).slice(0,3);
+const events = await entries('events');
+---
+<Base title="Живые сады и устойчивые экосистемы" description="RECOVERY* × VSADU создаёт и развивает экосады. Познакомьтесь с подходом команды, приходите на встречи в саду и читайте полевой журнал.">
+  <section class="hero" aria-labelledby="home-title">
+    <picture><source media="(max-width: 640px)" srcset={media('hero-mobile.webp')} /><img class="hero-img" src={media('hero.webp')} alt="Деревянная дорожка среди золотистых трав ведёт к купольному дому в саду RECOVERY*" width="2200" height="1650" fetchpriority="high"/></picture>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <div><p class="kicker light line">Восстановительное землепользование</p>
+        <h1 id="home-title">Сад как живая<br/><em>экосистема</em></h1>
+        <p class="hero-lead">Проектируем сады, в которых почва, вода, растения и человек поддерживают друг друга.</p>
+        <a class="button pale" href={local('approach/')}>Наш подход</a>
+      </div>
+      <div class="hero-caption"><span class="caption-rule"></span>Сад RECOVERY*<small>Ленинградская область</small></div>
+    </div>
+  </section>
+  <EventDispatch events={events}/>
+  <section class="wrap editorial-section approach-intro">
+    <div class="intro-copy"><p class="kicker line">Подход</p><h2>Сначала земля.<br/><em>Потом проект.</em></h2><p>Прежде чем чертить дорожки и выбирать растения, мы смотрим, как живёт участок. Где задерживается вода, откуда приходит ветер, что уже растёт под ногами.</p><a class="underlink" href={local('approach/')}>Как мы работаем с участком</a></div>
+    <figure class="intro-photo"><img loading="lazy" src={media('greenhouse.webp')} alt="Оранжерея за цветущими многолетниками в саду RECOVERY*" width="929" height="1000"/><figcaption>Оранжерея в саду RECOVERY*</figcaption></figure>
+  </section>
+  <section class="journal-band"><div class="wrap editorial-section">
+    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2>Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
+    <div class="cards">{posts.map(item=><Card item={item}/>)}</div>
+  </div></section>
+  <script>
+    import {local} from '../lib/paths';
+    const jump = () => {
+      const targets: Record<string,string> = {'#policy':local('policy/'),'#order':'#contacts','#team':local('approach/#team'),'#way':local('approach/#way'),'#vectors':local('approach/#way'),'#manifest':local('approach/'),'#ecosystem':local('approach/'),'#regards':local('approach/#projects')};
+      const path = targets[location.hash];
+      if(path) location.replace(path);
+    };
+    jump(); window.addEventListener('hashchange',jump);
+  </script>
+</Base>

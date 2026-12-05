@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import {local,media} from '../lib/site';
+---
+<Base title="Наш подход к экосаду" section="approach/" description="Как команда RECOVERY* × VSADU изучает участок, проектирует экосад и сопровождает его развитие." image="garden-evening.webp">
+  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Наш подход</p><h1>Сад начинается<br/><em>с наблюдения</em></h1><p class="lede">У каждого участка уже есть своя история. Чтобы спроектировать сад, мы изучаем почву, воду, рельеф и то, как люди проживают здесь свой день.</p></section>
+  <figure class="wrap panorama"><img src={media('garden-evening.webp')} width="1440" height="960" alt="Злаковый сад семьи Буровых вечером"/><figcaption>Сад RECOVERY*, Ленинградская область</figcaption></figure>
+  <section class="wrap editorial-section process" id="way"><div><p class="kicker line">Работа с участком</p><h2>От первого выезда<br/>до ухода за садом</h2></div><dl>
+    <dt>Знакомство с территорией</dt><dd>Приезжаем на участок, смотрим, что уже растёт и куда уходит вода. Обсуждаем, кому предстоит пользоваться садом и сколько времени есть на уход.</dd>
+    <dt>Проектирование</dt><dd>Связываем посадки, дорожки и места отдыха с устройством участка. Работаем с частными садами и лесосадами, зелёными крышами и общественными пространствами.</dd>
+    <dt>Сопровождение</dt><dd>Наблюдаем за изменениями и уточняем уход по сезону. О том, что происходит с почвой и растениями, рассказываем на встречах в саду.</dd>
+  </dl></section>
+  <section class="journal-band" id="team"><div class="wrap editorial-section approach-intro"><div class="intro-copy"><p class="kicker line">Основатели</p><h2>Люди в саду</h2><h3>Даша Бурова</h3><p>Соосновательница RECOVERY* × VSADU, идеолог проекта RECOVERY* и хозяйка одноимённого сада в Ленинградской области.</p><h3>Павел Дерикошма</h3><p>Сооснователь, эксперт по устойчивым экосистемам. Курирует в саду RECOVERY* программу восстановительного землепользования.</p><a class="underlink" href={local('events/')}>Встречи с командой</a></div><figure class="intro-photo"><img loading="lazy" src={media('organizers.webp')} width="1280" height="853" alt="Даша Бурова и Павел Дерикошма в саду RECOVERY*"/></figure></div></section>
+  <section class="wrap editorial-section process" id="projects"><div><p class="kicker line">Из практики</p><h2>Три разных масштаба</h2></div><dl>
+    <dt>Сад RECOVERY*</dt><dd>План развития и сопровождение семейного сада в Ленинградской области. Здесь команда проводит экскурсии и показывает сезонную работу с почвой.</dd>
+    <dt>Частный сад на Камчатке</dt><dd>Работа с территорией частного сада в условиях Камчатки.</dd>
+    <dt>Крыша медицинского центра «Скандинавия»</dt><dd>Концепция озеленения крыши медицинского центра.</dd>
+  </dl></section>
+</Base>

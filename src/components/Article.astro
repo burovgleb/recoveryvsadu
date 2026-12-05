@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import {brand, entries, urlOf, local, media, dateLabel, expired, type Entry} from '../lib/site';
+const {item} = Astro.props as {item: Entry};
+const {Content, headings} = await render(item);
+const toc = headings.filter(h=>h.depth===2);
+const event = item.collection === 'events' ? item : null;
+const blog = item.collection === 'blog' ? item : null;
+const {title, category, date, summary, cover, coverAlt, source} = item.data;
+const related = (await entries(item.collection)).filter(x=> x.id!==item.id).slice(0,2);
+const original = source && new URL(source);
+const legacy = original && original.hostname === 'recoveryvsadu.ru';
+const sectionName = event ? 'События' : 'Журнал';
+const reading = Math.max(1, Math.ceil((item.body ?? '').split(/\s+/).length / 180));
+---
+<Base title={title} description={summary} image={cover} type={event?'website':'article'} section={item.collection+'/'}>
+  <div class="wrap article-head">
+    <div class="breadcrumbs"><a href={local()}>Главная</a><span>/</span><a href={local(item.collection+'/')}>{sectionName}</a></div>
+    <div class="article-opening"><div>
+      <p class="kicker line">{category}</p><h1>{title}</h1><p class="lede">{summary}</p>
+      <div class="byline"><time datetime={date}>{dateLabel(date)}{event?.data.endDate && ' — ' + dateLabel(event.data.endDate)}</time>{blog && <span>{reading} мин чтения</span>}</div>
+      <p class="credit">{blog?.data.author ?? event?.data.location ?? brand}</p>
+      {event && <span class="event-state" data-until={event.data.endDate || date}>{expired(event) ? 'Событие прошло' : 'В календаре'}</span>}
+    </div><img class="feature-photo" src={media(cover)} width="900" height="700" alt={coverAlt} fetchpriority="high"/></div>
+  </div>
+  <div class="wrap reading-layout">
+    <aside class="sidebar">{toc.length>0 && <nav aria-label="Оглавление"><p class="kicker">Содержание</p><ul>{toc.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}</aside>
+    <article class="prose"><Content/>
+      {source && !legacy && <p class="source"><a href={source}>{event ? 'Материалы встречи' : 'Источник'}</a></p>}
+      {event?.data.registration && <a class="button dark registration" data-until={event.data.endDate || date} hidden={expired(event)} href={event.data.registration}>Записаться на встречу</a>}
+    </article>
+  </div>
+  {related.length>0 && <section class="journal-band"><div class="wrap editorial-section"><div class="section-top"><h2>{event?'Другие встречи':'Читайте также'}</h2><a class="underlink" href={local(item.collection+'/')}>{event?'Все события':'Весь журнал'}</a></div><div class="cards related">{related.map(entry=><Card item={entry}/>)}</div></div></section>}
+  <script>
+    import { today } from '../lib/day';
+    const day = today();
+    document.querySelectorAll<HTMLElement>('.event-state').forEach(el=>{el.textContent = (el.dataset.until || '') < day ? 'Событие прошло' : 'В календаре';});
+    document.querySelectorAll<HTMLElement>('.registration').forEach(el=>{el.hidden = (el.dataset.until || '') < day;});
+  </script>
+</Base>

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, expired, local, media, urlOf } from '../lib/site';
+const {events} = Astro.props as {events: CollectionEntry<'events'>[]};
+const upcoming = events.filter(event=>!expired(event));
+const latestPast = events.find(expired);
+const options = [...upcoming, ...(latestPast ? [latestPast] : [])].map(event=>({
+  date:event.data.date, until:event.data.endDate || event.data.date, title:event.data.title,
+  month:dateLabel(event.data.date,{day:'numeric', month:'long', year:'numeric'}).split(' ').slice(1).join(' '),
+  cover:media(event.data.cover), url:urlOf(event),
+}));
+const current = options[upcoming.length ? upcoming.length-1 : 0];
+---
+{current && <section class="dispatch" data-events={JSON.stringify(options)}><div class="wrap dispatch-inner">
+  <img class="dispatch-photo" loading="lazy" src={current.cover} alt="" width="144" height="96"/>
+  <div class="dispatch-date"><strong>{current.date.slice(8)}</strong><span>{current.month}</span></div>
+  <div class="dispatch-title"><p class="kicker">{upcoming.length?'Ближайшее событие':'Из архива событий'}</p><a href={current.url}>{current.title}</a></div>
+  <a class="underlink" href={local('events/')}>Все события</a>
+</div></section>}
+<script>
+  import { today } from '../lib/day';
+  const el = document.querySelector<HTMLElement>('.dispatch');
+  if (el) {
+    type EventSummary = {title:string; date:string; until:string; month:string; url:string; cover:string};
+    const options: EventSummary[] = JSON.parse(el.dataset.events!);
+    const upcoming = options.filter(event=>event.until >= today());
+    const current = upcoming.at(-1) ?? options[0];
+    const link = el.querySelector<HTMLAnchorElement>('.dispatch-title a')!;
+    link.href = current.url;
+    link.textContent = current.title;
+    el.querySelector('.dispatch-title p')!.textContent = upcoming.length ? 'Ближайшее событие' : 'Из архива событий';
+    el.querySelector('.dispatch-date strong')!.textContent = current.date.slice(8);
+    el.querySelector('.dispatch-date span')!.textContent = current.month;
+    el.querySelector<HTMLImageElement>('img')!.src = current.cover;
+  }
+</script>

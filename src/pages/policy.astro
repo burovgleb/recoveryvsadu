@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import {local} from '../lib/site';
+import text from '../lib/policy.txt?raw';
+---
+<Base title="Политика обработки персональных данных" description="Текст политики обработки персональных данных, размещённой на сайте RECOVERY* × VSADU.">
+  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><h1>Политика обработки персональных данных</h1><p class="lede">Текст документа, размещённого на прежней версии сайта RECOVERY* × VSADU.</p></section>
+  <article class="wrap policy prose">{text.trim().split('\n').map(line=><p>{line}</p>)}</article>
+</Base>

@@ -1,0 +1,26 @@
+# Медиатека RECOVERY* × VSADU
+
+Оригинальные фотографии и графика взяты с сайтов проекта. Файлы в public/media используются локально. Размеры в таблице относятся к подготовленным версиям.
+
+| Файл | Размер, px | Сюжет | Оригинал |
+| --- | --- | --- | --- |
+| hero.webp | 2200 × 1650 | Деревянная дорожка петляет среди осенних злаков к купольному дому в саду RECOVERY*. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/hero-garden-autumn-C_HcUZMI.jpg) |
+| garden-evening.webp | 1440 × 960 | Тот же сад в сумерках. Свет ещё лежит на верхушках злаков и купольном доме. | [Оригинал](https://static.tildacdn.com/tild3934-3933-4437-a131-313131646230/DSCF1150.jpg) |
+| grasses.webp | 666 × 1000 | Освещённые солнцем листья злаков на тёмном фоне. | [Оригинал](https://static.tildacdn.com/tild6338-3637-4238-a639-386136383061/DSCF1258.jpg) |
+| greenhouse.webp | 929 × 1000 | Прозрачная теплица и цветник на закате. | [Оригинал](https://static.tildacdn.com/tild3238-6130-4430-b338-373034356337/DSCF1152.jpg) |
+| asters.webp | 639 × 960 | Сиреневые цветы среди разнотравья. | [Оригинал](https://static.tildacdn.com/tild3462-6564-4261-b037-663634323837/DSCF1033.jpg) |
+| practice.webp | 1320 × 880 | Два участника весеннего практикума раскладывают мульчу на почве. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-work-BQctD1Uj.jpg) |
+| community.webp | 1320 × 880 | Участники весеннего практикума в саду, между хвойными деревьями. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-group-Cw6qXxjD.jpg) |
+| organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
+| soil.webp | 640 × 960 | Руки в садовых перчатках ухаживают за землёй вокруг растения. | [Оригинал](https://demoday.recoveryvsadu.ru/media/how-it-was/photos/199A1839_resized.jpg) |
+| brand.svg | 1273 × 79 | Основная надпись тёмно-зелёным и шалфейным. | [Оригинал](https://static.tildacdn.com/tild6130-3561-4038-b032-306166323538/Group.svg) |
+| brand-light.svg | 933 × 58 | Светлый вариант надписи для тёмного фона. | [Оригинал](https://static.tildacdn.com/tild3363-3436-4435-a435-393964366466/logo-1.svg) |
+| favicon.png | 104 × 104 | Росток на прозрачном фоне, иконка действующего сайта. | [Оригинал](https://static.tildacdn.com/tild3531-3635-4165-b232-333137363530/Vector.png) |
+
+## Шрифт
+
+На основном сайте и в оформлении Demo Day используется Circe. Здесь сохранены версии шрифта, которые уже обслуживает домен проекта.
+
+- Насыщенность 400 — circe-400.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-400-D5EQ-2lC.woff2)
+- Насыщенность 600 — circe-600.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-600-BVrA4Bzg.woff2)
+- Насыщенность 800 — circe-800.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-800-VD2IcWid.woff2)

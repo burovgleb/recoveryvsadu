@@ -1,0 +1,23 @@
+{
+  "name": "recoveryvsadu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "content": "node scripts/content.mjs",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1"
+  }
+}

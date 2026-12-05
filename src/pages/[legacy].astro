@@ -1,0 +1,8 @@
+---
+import { local } from '../lib/site';
+export function getStaticPaths() {
+  return ['ecogarden-phenomen-garders-of-future','three-principles'].map(legacy=>({params:{legacy}}));
+}
+const url = local('blog/'+Astro.params.legacy+'/');
+---
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><title>Статья переехала — RECOVERY* × VSADU</title><meta http-equiv="refresh" content={'0;url='+url}/><link rel="canonical" href={new URL(url, Astro.site)} /></head><body><p><a href={url}>Читать статью в журнале</a></p></body></html>

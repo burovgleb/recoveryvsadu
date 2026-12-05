@@ -1,0 +1,49 @@
+---
+import {brand, local, media, phone, telegram} from '../lib/site';
+import '../styles/site.css';
+interface Props { title: string; description: string; image?: string; section?: string; type?: string; }
+const {title, description, image = 'hero.webp', section, type = 'website'} = Astro.props;
+const name = title === brand ? brand : title + ' — ' + brand;
+const canonical = new URL(Astro.url.pathname.replace(/\/404\/$/,'/404.html'), Astro.site ?? Astro.url.origin);
+const nav = [['Подход','approach/'], ['События','events/'], ['Журнал','blog/']];
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  {(canonical.hostname !== 'recoveryvsadu.ru' || canonical.pathname.endsWith('/404.html')) && <meta name="robots" content="noindex, follow" />}
+  <title>{name}</title><meta name="description" content={description} />
+  <link rel="canonical" href={canonical} /><link rel="icon" href={media('favicon.png')} />
+  <meta name="theme-color" content="#173826" /><meta property="og:type" content={type} />
+  <meta property="og:title" content={name} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} /><meta property="og:site_name" content={brand} /><meta property="og:locale" content="ru_RU" />
+  <meta property="og:image" content={new URL(media(image),canonical).href} /><meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={media('circe-400.woff2')} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={([400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную"><img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" /></a>
+      <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
+      <a class="header-contact" href="#contacts">Обсудить участок</a>
+      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{[...nav,['Контакты','#contacts']].map(([label,path])=><a href={path.startsWith('#')?path:local(path)}>{label}</a>)}</nav></details>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer id="contacts">
+    <div class="wrap"><div class="foot-main">
+      <div><p class="kicker light">Контакты</p><h2>Поговорим<br/>о вашем саде<span>.</span></h2></div>
+      <div class="foot-details"><p>Расскажите, где находится участок и что вы хотите в нём изменить.</p><a class="foot-phone" href={phone}>+7 812 905-91-96</a><a class="foot-tg" href={telegram}>Канал основателей в Telegram</a></div>
+    </div><div class="foot-base"><a class="wordmark" href={local()}><img src={media('brand-light.svg')} width="933" height="58" loading="lazy" alt="RECOVERY* × VSADU" /></a><a href={local('events/')}>События</a><a href={local('blog/')}>Журнал</a><a href={local('policy/')}>Конфиденциальность</a></div></div>
+  </footer>
+  <script>
+    document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach(menu => {
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {menu.open = false;}));
+      document.addEventListener('keydown', e => {if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary')?.focus(); }});
+      document.addEventListener('click', e => {if(e.target instanceof Node && !menu.contains(e.target)) menu.open = false;});
+    });
+  </script>
+</body></html>

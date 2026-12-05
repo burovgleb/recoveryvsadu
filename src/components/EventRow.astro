@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, media, urlOf } from '../lib/site';
+const {item} = Astro.props as {item: CollectionEntry<'events'>};
+---
+<a class="event-row" href={urlOf(item)} data-date={item.data.date} data-until={item.data.endDate || item.data.date}>
+  <div class="event-day"><strong>{item.data.date.slice(8)}</strong><span>{dateLabel(item.data.date,{day:'numeric', month:'long',year:'numeric'}).split(' ').slice(1).join(' ')}</span></div>
+  <img src={media(item.data.cover)} alt={item.data.coverAlt} width="250" height="166" loading="lazy"/>
+  <div class="event-copy"><p class="kicker">{item.data.category}</p><h3>{item.data.title}</h3><p>{item.data.summary}</p></div>
+</a>
