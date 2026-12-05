@@ -4,18 +4,15 @@ import { media } from '../lib/paths';
 
 <section class="cover" aria-labelledby="cover-title">
   <picture class="garden-photo">
-    <source media="(max-width: 680px)" srcset={media('hero-mobile.webp')} />
-    <img src={media('hero.webp')} width="2200" height="1650" fetchpriority="high"
-      alt="Деревянная дорожка ведёт сквозь осенние злаки к купольному дому в саду RECOVERY*" />
+    <source media="(max-width: 680px)" srcset={media('recovery-garden-path-mobile.webp')} />
+    <img src={media('recovery-garden-path.webp')} width="1920" height="1282" fetchpriority="high"
+      alt="Дорожка в саду RECOVERY* поднимается между злаками рядом с теплицей" />
   </picture>
   <div class="copy">
-    <p class="eyebrow">Альтернативный ландшафтный дизайн</p>
-    <h1 id="cover-title">Создаём устойчивые экосистемы</h1>
+    <p class="eyebrow">Создаем устойчивые экосистемы</p>
+    <h1 id="cover-title">Сад начинается<br /> с вашей земли</h1>
     <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
-    <div class="actions">
-      <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
-      <a class="story-link" href="#willow">История ивы <span aria-hidden="true">↓</span></a>
-    </div>
+    <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
   </div>
   <div class="credit">
     <img width="48" height="48" src={media('dasha-garden.webp')} alt="" />
@@ -59,11 +56,9 @@ import { media } from '../lib/paths';
     letter-spacing: -.025em;
   }
   .lead { max-width: 35ch; font-size: clamp(1.06rem, 1.35vw, 1.38rem); line-height: 1.42 }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.35rem; margin-top: 1.4rem }
-  .story-link { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em }
   .visit {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-    padding: .8rem 1.35rem; min-height: 48px;
+    padding: .8rem 1.35rem; min-height: 48px; margin-top: 1.4rem;
     border-radius: 2rem; background: var(--forest); color: white; font-weight: 400;
   }
   .visit:hover { background: #204531 }

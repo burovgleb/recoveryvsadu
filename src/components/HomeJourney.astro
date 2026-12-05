@@ -4,14 +4,12 @@ import { media } from '../lib/paths';
 
 <section id="willow" class="wrap story" aria-labelledby="willow-title">
   <div class="story-copy">
-    <p class="kicker line">Сад основателей · Ленинградская область</p>
     <h2 id="willow-title">Ива за окном</h2>
-    <p>Дикую иву в саду Даши Буровой, соосновательницы RECOVERY* × VSADU, советовали убрать. «Но мы настояли на сохранении деревьев», — вспоминает Даша. Сегодня ива возвышается над посадками. Из гостиной семья видит её крону, а птицы находят в ней укрытие.</p>
+    <p>Когда Даша Бурова с семьёй обустраивала сад, дикую иву советовали убрать. Семья настояла, чтобы дерево оставили. Прошли годы, а посаженные тогда крупномеры так и не догнали иву. Теперь её крона образует верхний ярус сада. Семья видит её из гостиной, а для птиц она стала укрытием.</p>
     <blockquote>
       <p>«Мы уверены, что у природы и человека одно „хорошо“ на двоих».</p>
       <cite>Из <a href="#manifest">манифеста RECOVERY* × VSADU</a></cite>
     </blockquote>
-    <a class="underlink" href="#journey">Что стоит сохранить на вашем участке? ↓</a>
   </div>
   <figure>
     <video controls playsinline muted preload="none" width="576" height="1024"
@@ -19,33 +17,43 @@ import { media } from '../lib/paths';
       <source src={media('willow.mp4')} type="video/mp4" />
       <a href={media('willow.mp4')}>Посмотреть видео об иве</a>
     </video>
-    <figcaption><a href="https://t.me/vsadupeople/198">Рассказ Даши ↗</a><span>Сентябрь 2024 · 30 секунд</span></figcaption>
   </figure>
 </section>
 
 <section id="journey" class="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="journey-head">
-      <h2 id="journey-title">Как сохранить «вашу иву»</h2>
-      <p>Дерево, на которое вы однажды будете смотреть из дома, возможно, уже растёт на вашем участке. До приезда строителей ещё можно выбрать место для проезда и складирования материалов так, чтобы сберечь почву вокруг его корней.</p>
+      <h2 id="journey-title">Что стоит узнать об участке до стройки</h2>
+      <p>Куда уходит дождевая вода? Какие места пересохнут, если проложить дренаж? На одном из выездов мы предложили сохранить русло ручья и устроить у него дождевой сад с местом для прогулок. Такие решения стоит обсудить до выравнивания участка.</p>
     </div>
-    <ol>
-      <li>
+    <div class="analysis">
+      <div>
         <h3>Анализ территории</h3>
-        <p>На выезде изучаем деревья, почву, рельеф и воду. Вы получаете брошюру с выводами и рекомендациями к стройке. Анализ можно заказать отдельно.</p>
-      </li>
-      <li>
+        <p>В Приветнинском мы увидели на одном участке два разных грунта. Через естественную супесь вода уходила легко, а в уплотнённый привозной суглинок впитывалась медленно. Для этой земли мы предложили рыхление и мульчирование щепой, чтобы влага и воздух доходили до корней.</p>
+        <p>После выезда вы получаете брошюру с фотографиями, выводами и порядком работ для вашей земли. С ней можно обсудить со строителями, где пройдёт техника, какие места нужно оградить и что лучше отложить. Анализ можно заказать отдельно.</p>
+      </div>
+      <figure>
+        <img src={media('field-soil.webp')} width="960" height="720" loading="lazy" alt="Поверхность участка и комья грунта крупным планом" />
+        <figcaption>Приветнинское. Полевые фотографии из брошюры по анализу территории.</figcaption>
+      </figure>
+    </div>
+    <div class="next">
+      <section>
         <h3>Проектирование сада</h3>
-        <p>Если вы решите продолжить, вместе определим, каким будет сад. Например, выберем место для террасы с видом на дерево, а дорожку проложим в обход корней.</p>
-      </li>
-      <li>
+        <p>Если вы решите продолжить, мы соединяем выводы анализа с тем, как ваша семья хочет жить в саду. В «Саду радости» семье было важно собираться у огня и сохранять уединение. Так в проекте появилась площадка для очага среди посадок, которые прикрывают её от соседей и пропускают свет.</p>
+        <figure>
+          <img src={media('joy-garden-hearth.webp')} width="1100" height="735" loading="lazy" alt="Проект площадки с очагом и креслами среди светлых посадок" />
+          <figcaption>Визуализация «Сада радости». Katya Redko и RECOVERY* × VSADU.</figcaption>
+        </figure>
+      </section>
+      <section>
         <h3>Реализация</h3>
-        <p>Когда вы утвердите проект и решите начать работы, перенесём план на участок. Разметим дорожку и зону вокруг дерева, где важно сохранить почву и корни.</p>
-      </li>
-    </ol>
-    <div class="actions">
-      <a class="button dark" href="#visit">Заказать выезд</a>
-      <a class="underlink" href="#example">Получить пример анализа</a>
+        <p>После согласования проекта выходим на участок. До дорожек и посадок нужно проложить подземные коммуникации и оставить доступ к оборудованию. В «Саду радости» этот этап уже можно увидеть на площадке.</p>
+        <figure>
+          <img src={media('joy-garden-work.webp')} width="1080" height="720" loading="lazy" alt="Траншея вдоль стены дома и рука мастера у открытого шкафа с трубками" />
+          <figcaption>«Сад радости» во время работ. Кадры с площадки.</figcaption>
+        </figure>
+      </section>
     </div>
   </div>
 </section>
@@ -81,30 +89,30 @@ import { media } from '../lib/paths';
   blockquote p { font-size: 1.18rem }
   cite { display: block; margin-top: .35rem; font-size: .9rem; font-style: normal }
   cite a { text-decoration: underline; text-underline-offset: .2em }
-  figure { width: min(100%, 35svh, 21rem); justify-self: center }
+  .story figure { width: min(100%, 35svh, 21rem); justify-self: center }
   video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #2c5845 }
-  figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .5rem }
-  figcaption a { text-decoration: underline; text-underline-offset: .18em }
   .journey { background: #e8ede4 }
-  .journey-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start }
-  ol { margin: clamp(2rem, 3.8vw, 4rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.7rem, 4vw, 5rem); list-style-position: inside }
-  li { border-top: 1px solid #94aa94; padding-top: 1.1rem }
-  li::marker { color: #2c5845 }
-  h3 { display: inline; font-weight: 400; font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.2 }
-  li p { margin-top: .6rem; max-width: 39ch; font-size: 1.08rem }
-  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.4rem; margin-top: 2rem }
-  .actions .underlink { align-self: center }
+  .journey-head, .analysis, .next { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gutter) }
+  .analysis, .next { margin-top: clamp(2.4rem, 5vw, 5rem) }
+  .analysis { align-items: center; border-top: 1px solid #94aa94; padding-top: clamp(1.6rem, 3vw, 3rem) }
+  .journey h3 { margin-bottom: .65rem; font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.8rem); line-height: 1.15 }
+  .analysis p, .next p { max-width: 52ch; font-size: clamp(1.08rem, 1.3vw, 1.3rem); line-height: 1.48 }
+  .analysis p + p { margin-top: .85rem }
+  .journey figure { margin: 0 }
+  .journey figure img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover }
+  .journey figcaption { margin-top: .55rem; color: #506559; line-height: 1.4 }
+  .next > section { display: flex; flex-direction: column; border-top: 1px solid #94aa94; padding-top: 1.2rem }
+  .next figure { padding-top: 1.3rem; margin-top: auto }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85% }
-      li:nth-child(2) { animation-range-start: entry 12% }
-      li:nth-child(3) { animation-range-start: entry 24% }
+      .journey figure img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85% }
       @keyframes rise { from { transform: translateY(.6rem) } to { transform: none } }
     }
   }
   @media (max-width: 760px) {
-    .story, .journey-head, ol { grid-template-columns: 1fr }
-    .journey-head { gap: 1rem }
-    figure { width: min(100%, 45svh); justify-self: start }
+    .story, .journey-head, .analysis, .next { grid-template-columns: 1fr }
+    .journey-head, .analysis { gap: 1.2rem }
+    .story figure { width: min(100%, 45svh); justify-self: start }
+    .next { gap: 2.4rem }
   }
 </style>

@@ -6,11 +6,11 @@ import HomeCover from '../components/HomeCover.astro';
 import HomeManifesto from '../components/HomeManifesto.astro';
 import HomeJourney from '../components/HomeJourney.astro';
 import HomeInquiry from '../components/HomeInquiry.astro';
-import {entries, local} from '../lib/site';
+import {entries, local, media} from '../lib/site';
 const posts = (await entries('blog')).slice(0,3);
 const events = await entries('events');
 ---
-<Base home title="Частные сады как устойчивые экосистемы" description="Проектируем частные экосады с опорой на законы природы. Начинаем с анализа территории до строительства дома.">
+<Base home title="Частные сады как устойчивые экосистемы" image="recovery-garden-path.webp" description="Проектируем частные экосады с опорой на законы природы. Начинаем с анализа территории до строительства дома.">
   <script is:inline slot="head">
     if (new URLSearchParams(location.search).get('variant') === 'spread') {
       document.documentElement.dataset.cover = 'spread';
@@ -23,7 +23,14 @@ const events = await entries('events');
   <section aria-labelledby="meet-title" class="meet">
     <div class="wrap meet-intro">
       <div><p class="kicker line">События</p><h2 id="meet-title">Встретиться в саду</h2></div>
-      <div><p>В волонтёрские дни Даша открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p><a class="underlink" href="https://t.me/vsadupeople/466">Что запомнилось участникам апрельской встречи ↗</a></div>
+      <p>В волонтёрские дни Даша открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p>
+      <figure class="guest">
+        <img src={media('april-guest-elena.webp')} width="458" height="702" loading="lazy" alt="Елена Попова у валуна в саду RECOVERY*" />
+        <div>
+          <blockquote cite="https://t.me/vsadupeople/466">«Даша вот собрала 20 человек, вообще непонятно какого опыта, и доверила нам это всё».</blockquote>
+          <p class="byline"><a href="https://t.me/vsadupeople/466">Елена Попова, участница волонтёрского дня 11 апреля 2026 года</a></p>
+        </div>
+      </figure>
     </div>
     <EventDispatch events={events} />
   </section>
@@ -34,7 +41,7 @@ const events = await entries('events');
   <script>
     import {local} from '../lib/paths';
     const jump = () => {
-      const targets: Record<string,string> = {'#policy':local('policy/'),'#order':'#visit','#team':local('approach/#team'),'#way':local('approach/#way'),'#vectors':local('approach/#way'),'#ecosystem':local('approach/'),'#regards':local('approach/#projects')};
+      const targets: Record<string,string> = {'#policy':local('policy/'),'#order':'#visit','#example':'#journey','#team':local('approach/#team'),'#way':local('approach/#way'),'#vectors':local('approach/#way'),'#ecosystem':local('approach/'),'#regards':local('approach/#projects')};
       const path = targets[location.hash];
       if(path) location.replace(path);
     };
@@ -46,7 +53,11 @@ const events = await entries('events');
   .meet { border-top: 1px solid #bac7b8 }
   .meet-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--gutter); padding-block: clamp(2.6rem, 5vw, 5rem) }
   .meet-intro h2 { margin-top: .25em; font-weight: 300; color: #2c5845 }
-  .meet-intro > div > p:not(.kicker) { max-width: 45ch; font-size: 1.2rem }
-  .meet-intro .underlink { margin-top: .8rem }
+  .meet-intro > p { max-width: 45ch; font-size: 1.2rem }
+  .guest { grid-column: 1/-1; display: grid; grid-template-columns: clamp(85px,15vw,165px) 1fr; gap: clamp(1rem,3vw,3rem); align-items: center; max-width: 62rem; margin: 0 }
+  .guest img { width: 100%; height: auto }
+  .guest blockquote { margin: 0; font-size: clamp(1.35rem,2.8vw,2.6rem); font-weight: 300; line-height: 1.18; color: #2c5845 }
+  .guest .byline { margin-top: .8rem; line-height: 1.4 }
+  .guest a { text-decoration: underline; text-underline-offset: .18em }
   @media (max-width: 760px) { .meet-intro { grid-template-columns: 1fr; gap: 1rem } }
 </style>
