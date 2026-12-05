@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EventRow from '../../components/EventRow.astro';
+import EventReviews from '../../components/EventReviews.astro';
 import {entries, expired, local, telegram} from '../../lib/site';
 const items=await entries('events');
 const upcoming=items.filter(i=>!expired(i)).reverse();
@@ -12,6 +13,7 @@ const archive=items.filter(expired);
     <p class="empty" id="no-upcoming" hidden={upcoming.length>0}>Новые даты появятся здесь и <a href={telegram}>в канале основателей</a>.</p>
     <div id="archive-section" hidden={!archive.length}><h2>Архив встреч</h2><div id="archive">{archive.map(item=><EventRow item={item}/>)}</div></div>
   </section>
+  <div class="wrap event-reviews"><EventReviews events={items} /></div>
   <script>
     import { today } from '../../lib/day';
     const day = today();
@@ -26,3 +28,7 @@ const archive=items.filter(expired);
     document.getElementById('archive-section')!.hidden = past.length===0;
   </script>
 </Base>
+
+<style>
+  .event-reviews { padding-bottom: clamp(4rem, 7vw, 8rem) }
+</style>

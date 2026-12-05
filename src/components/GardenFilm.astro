@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  src: string;
+  poster: string;
+  captions?: string;
+  autoplayInView?: boolean;
+}
+const { title, src, poster, captions, autoplayInView = false } = Astro.props;
+---
+<div class="garden-film" data-title={title} data-autoplay-in-view={autoplayInView || undefined}>
+  <video src={src} poster={poster} aria-label={title} playsinline muted={autoplayInView} preload="none">
+    {captions && <track kind="captions" srclang="ru" label="Русские (автоматические)" src={captions} default />}
+  </video>
+  <button type="button" aria-label={`Воспроизвести видео «${title}»`} hidden></button>
+</div>
+<noscript><a href={src}>Посмотреть видео «{title}»</a></noscript>
+
+<script>
+  for (const frame of document.querySelectorAll<HTMLElement>('.garden-film')) {
+    const video = frame.querySelector('video')!;
+    const button = frame.querySelector('button')!;
+    const updateLabel = () => {
+      const action = video.paused || video.ended ? 'Воспроизвести' : 'Приостановить';
+      button.setAttribute('aria-label', `${action} видео «${frame.dataset.title}»`);
+    };
+    let started = false;
+    video.addEventListener('play', () => { started = true; updateLabel(); });
+    video.addEventListener('pause', updateLabel);
+    video.addEventListener('ended', updateLabel);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (video.paused || video.ended) video.play().catch(updateLabel);
+      else video.pause();
+    });
+
+    if (frame.hasAttribute('data-autoplay-in-view') && 'IntersectionObserver' in window) {
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) video.pause();
+        else if (entry.intersectionRatio >= .5 && !started && !reducedMotion.matches) {
+          started = true;
+          video.play().catch(updateLabel);
+        }
+      }, { threshold: [0, .5] });
+      observer.observe(frame);
+      reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) video.pause(); });
+    }
+  }
+</script>
+
+<style>
+  .garden-film { position: relative; aspect-ratio: 9 / 16; background: #2c5845 }
+  video { display: block; width: 100%; height: 100% }
+  button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent }
+  button:focus-visible { outline: 3px solid #bb6f1c; outline-offset: 4px }
+</style>

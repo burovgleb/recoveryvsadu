@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, local, media, urlOf } from '../lib/site';
+
+interface Props {
+  events: CollectionEntry<'events'>[];
+  home?: boolean;
+}
+const { events, home = false } = Astro.props;
+const Heading = home ? 'h3' : 'h2';
+const aprilSource = 'https://t.me/vsadupeople/466';
+const reviews = [
+  {
+    name: 'Елена Попова', event: 'vesennij-volonterskij-den', source: aprilSource,
+    quote: 'Даша вот собрала 20 человек, вообще непонятно какого опыта, и доверила нам это всё',
+    portrait: 'april-guest-elena.webp',
+  },
+  {
+    name: 'Виктория Белявцева', event: 'majskij-den-komposta', source: 'https://t.me/vsadupeople/478',
+    quote: 'У меня сложилось ощущение, что всех нас объединил зов природы — сохранить и приумножить богатство земли',
+  },
+  {
+    name: 'Ольга Тимошенко', event: 'vesennij-volonterskij-den', source: aprilSource,
+    quote: 'У меня сегодня было открытие, что, оказывается, сорняки залечивают раны',
+  },
+];
+const visibleReviews = home ? reviews.slice(0, 2) : reviews;
+---
+<section id="reviews" aria-labelledby="reviews-title" class="reviews">
+  <header>
+    <Heading id="reviews-title">Отзывы участников</Heading>
+    {home && <a class="underlink" href={local('events/#reviews')}>Все отзывы о встречах</a>}
+  </header>
+  <div class="voices">
+    {visibleReviews.map(review => {
+      const event = events.find(item => item.id === review.event);
+      return <figure class:list={['voice', { portrait: review.portrait }]}>
+        {review.portrait && <img src={media(review.portrait)} width="458" height="702" loading="lazy" alt="Елена Попова у валуна в саду RECOVERY*" />}
+        <blockquote cite={review.source}>«{review.quote}».</blockquote>
+        <figcaption>
+          <a class="author" href={review.source} aria-label={`Отзыв в Telegram — ${review.name}`}>{review.name}</a>
+          {event && <a class="occasion" href={urlOf(event)}>{event.data.title} · <time datetime={event.data.date}>{dateLabel(event.data.date)}</time></a>}
+        </figcaption>
+      </figure>;
+    })}
+  </div>
+</section>
+
+<style>
+  .reviews { color: #2c5845; scroll-margin-top: 1.5rem }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .8rem 2rem; margin-bottom: 1.4rem }
+  #reviews-title { font-size: clamp(1.9rem, 3.2vw, 3.3rem); font-weight: 300; line-height: 1.08; letter-spacing: -.03em }
+  .voices { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem var(--gutter) }
+  .voice { display: grid; align-content: start; gap: .85rem; padding-top: 1.2rem; border-top: 1px solid #a1b19c }
+  .portrait { grid-template-columns: minmax(5rem, 26%) 1fr; grid-template-rows: auto 1fr; column-gap: clamp(.9rem, 2vw, 2rem) }
+  .portrait img { grid-row: span 2; width: 100%; height: auto }
+  blockquote { margin: 0; font-size: clamp(1.3rem, 2vw, 2.05rem); line-height: 1.22; font-weight: 300 }
+  figcaption { display: grid; align-self: start; justify-items: start; gap: .18rem; line-height: 1.35 }
+  .author { font-weight: 600; text-decoration: underline; text-underline-offset: .18em }
+  .occasion { color: var(--muted); font-size: .95rem }
+  .occasion:hover { text-decoration: underline }
+  time { white-space: nowrap }
+  @media (min-width: 761px) { .voices:has(> :nth-child(3)) .portrait { grid-row: span 2 } }
+  @media (max-width: 760px) { .voices { grid-template-columns: 1fr } }
+</style>

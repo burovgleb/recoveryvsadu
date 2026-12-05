@@ -1,5 +1,6 @@
 ---
 import { media } from '../lib/paths';
+import GardenFilm from './GardenFilm.astro';
 ---
 
 <section id="willow" class="wrap story" aria-labelledby="willow-title">
@@ -12,18 +13,14 @@ import { media } from '../lib/paths';
     </blockquote>
   </div>
   <figure>
-    <video controls playsinline muted preload="none" width="576" height="1024"
-      poster={media('willow-poster.webp')} aria-label="Сохранённая ива в саду Даши Буровой. Видео без звука.">
-      <source src={media('willow.mp4')} type="video/mp4" />
-      <a href={media('willow.mp4')}>Посмотреть видео об иве</a>
-    </video>
+    <GardenFilm title="Сохранённая ива в саду Даши Буровой" src={media('willow.mp4')} poster={media('willow-poster.webp')} autoplayInView />
   </figure>
 </section>
 
 <section id="journey" class="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="journey-head">
-      <h2 id="journey-title">Что стоит узнать об участке до стройки</h2>
+      <h2 id="journey-title">Как сохранить «вашу иву»?</h2>
       <p>Куда уходит дождевая вода? Какие места пересохнут, если проложить дренаж? На одном из выездов мы предложили сохранить русло ручья и устроить у него дождевой сад с местом для прогулок. Такие решения стоит обсудить до выравнивания участка.</p>
     </div>
     <div class="analysis">
@@ -58,24 +55,6 @@ import { media } from '../lib/paths';
   </div>
 </section>
 
-<script>
-  const film = document.querySelector<HTMLVideoElement>('#willow video');
-  if (film && 'IntersectionObserver' in window) {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let started = false;
-    film.addEventListener('play', () => { started = true; });
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) film.pause();
-      else if (entry.intersectionRatio >= .5 && !started && !reducedMotion.matches) {
-        started = true;
-        film.play().catch(() => { /* Native controls remain available. */ });
-      }
-    }, { threshold: [0, .5] });
-    observer.observe(film);
-    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) film.pause(); });
-  }
-</script>
-
 <style>
   .story, .journey { color: #26372d; padding-block: clamp(3.25rem, 6vw, 6rem) }
   .story {
@@ -90,7 +69,6 @@ import { media } from '../lib/paths';
   cite { display: block; margin-top: .35rem; font-size: .9rem; font-style: normal }
   cite a { text-decoration: underline; text-underline-offset: .2em }
   .story figure { width: min(100%, 35svh, 21rem); justify-self: center }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #2c5845 }
   .journey { background: #e8ede4 }
   .journey-head, .analysis, .next { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gutter) }
   .analysis, .next { margin-top: clamp(2.4rem, 5vw, 5rem) }

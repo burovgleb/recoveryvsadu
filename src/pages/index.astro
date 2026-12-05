@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import EventDispatch from '../components/EventDispatch.astro';
+import EventReviews from '../components/EventReviews.astro';
 import HomeCover from '../components/HomeCover.astro';
 import HomeManifesto from '../components/HomeManifesto.astro';
 import HomeJourney from '../components/HomeJourney.astro';
 import HomeInquiry from '../components/HomeInquiry.astro';
-import {entries, local, media} from '../lib/site';
+import {entries, local} from '../lib/site';
 const posts = (await entries('blog')).slice(0,3);
 const events = await entries('events');
 ---
@@ -27,13 +28,7 @@ const events = await entries('events');
         <p>В волонтёрские дни Даша Бурова открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p>
         <a class="underlink" href={local('team/')}>Познакомиться с основателями</a>
       </div>
-      <figure class="guest">
-        <img src={media('april-guest-elena.webp')} width="458" height="702" loading="lazy" alt="Елена Попова у валуна в саду RECOVERY*" />
-        <div>
-          <blockquote cite="https://t.me/vsadupeople/466">«Даша вот собрала 20 человек, вообще непонятно какого опыта, и доверила нам это всё».</blockquote>
-          <p class="byline"><a href="https://t.me/vsadupeople/466">Елена Попова, участница волонтёрского дня 11 апреля 2026 года</a></p>
-        </div>
-      </figure>
+      <div class="meet-reviews"><EventReviews events={events} home /></div>
     </div>
     <EventDispatch events={events} />
   </section>
@@ -58,10 +53,6 @@ const events = await entries('events');
   .meet-intro h2 { margin-top: .25em; font-weight: 300; color: #2c5845 }
   .meet-hosts p { max-width: 45ch; font-size: 1.2rem }
   .meet-hosts .underlink { margin-top: .75rem }
-  .guest { grid-column: 1/-1; display: grid; grid-template-columns: clamp(85px,15vw,165px) 1fr; gap: clamp(1rem,3vw,3rem); align-items: center; max-width: 62rem; margin: 0 }
-  .guest img { width: 100%; height: auto }
-  .guest blockquote { margin: 0; font-size: clamp(1.35rem,2.8vw,2.6rem); font-weight: 300; line-height: 1.18; color: #2c5845 }
-  .guest .byline { margin-top: .8rem; line-height: 1.4 }
-  .guest a { text-decoration: underline; text-underline-offset: .18em }
+  .meet-reviews { grid-column: 1/-1; margin-top: 1rem }
   @media (max-width: 760px) { .meet-intro { grid-template-columns: 1fr; gap: 1rem } }
 </style>

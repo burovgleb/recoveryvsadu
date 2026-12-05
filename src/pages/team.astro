@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import GardenFilm from '../components/GardenFilm.astro';
 import { local, media } from '../lib/paths';
 ---
 <Base title="Команда" section="team/" image="organizers.webp" description="Как познакомились Даша Бурова и Павел Дерикошма, кто работает с владельцем участка и как команда RECOVERY* × VSADU создаёт сады.">
@@ -47,13 +48,10 @@ import { local, media } from '../lib/paths';
       <div class="album-media">
         <figure><img src={media('team-family-field.webp')} width="800" height="600" loading="lazy" alt="Открытое поле, несколько деревьев и закатное небо" /><figcaption><a href="https://t.me/vsadupeople/274">Поле до появления сада</a></figcaption></figure>
         <figure><img src={media('team-family-garden.webp')} width="600" height="800" loading="lazy" alt="Злаки вдоль дорожки к купольному дому на закате" /><figcaption>Сад RECOVERY*, сентябрь 2024 года</figcaption></figure>
-        <figure>
-          <video controls playsinline preload="none" width="720" height="1280" poster={media('founders-in-garden-poster.webp')} aria-label="Даша и Павел во время съёмки в саду RECOVERY*">
-            <source src={media('founders-in-garden.mp4')} type="video/mp4" />
-            <track kind="captions" srclang="ru" label="Русские (автоматические)" src={media('founders-in-garden.ru.vtt')} />
-            <a href={media('founders-in-garden.mp4')}>Открыть видео</a>
-          </video>
-          <figcaption>Даша и Павел за кадром. Сняла Ася.</figcaption>
+        <figure class="album-film">
+          <GardenFilm title="Даша и Павел за кадром" src={media('founders-in-garden.mp4')}
+            poster={media('founders-in-garden-poster.webp')} captions={media('founders-in-garden.ru.vtt')} />
+          <figcaption>Даша и Павел за кадром. Видео Аси, со звуком.</figcaption>
         </figure>
       </div>
       <a class="underlink" href={local('events/')}>Встречи в саду</a>
@@ -102,7 +100,7 @@ import { local, media } from '../lib/paths';
   .intro, .profiles article > p, .album-head p, .project-grid p { max-width: 56ch; font-size: clamp(1.07rem,1.32vw,1.32rem); line-height: 1.47 }
   .intro + .intro { margin-top: .65em }
   .source { display: inline-block; margin-top: .7rem; text-decoration: underline; text-underline-offset: .2em }
-  figure img, .album-media video { display: block; width: 100%; height: auto }
+  figure img { display: block; width: 100%; height: auto }
   figcaption { margin-top: .55rem; font-size: .94rem; line-height: 1.35 }
   .together figcaption { color: #e1e8dd }
   h2, h3 { color: #2c5845 } h2 { font-size: clamp(2.5rem,4.5vw,4.8rem) } h3 { font-size: clamp(1.75rem,2.9vw,3.2rem) }
@@ -114,18 +112,17 @@ import { local, media } from '../lib/paths';
   .role { margin-top: .5rem; line-height: 1.35; color: #405e4a }
   .album { background: #e8ede4 }
   .album-head .source { display: block; width: fit-content; font-size: 1rem }
-  .album-media { display: grid; grid-template-columns: 1.28fr 1fr auto; gap: clamp(.75rem,2vw,2rem); margin-block: 2rem 1.2rem }
-  .album-media img, .album-media video { height: clamp(15rem,28vw,25rem); object-fit: cover }
-  .album-media video { width: auto; aspect-ratio: 9/16; max-width: 100%; background: #2c5845 }
+  .album-media { --album-height: clamp(15rem,28vw,25rem); display: grid; grid-template-columns: 1.28fr 1fr auto; gap: clamp(.75rem,2vw,2rem); margin-block: 2rem 1.2rem }
+  .album-media img { height: var(--album-height); object-fit: cover }
+  .album-film { width: calc(var(--album-height) * 9 / 16); max-width: 100% }
   figcaption a { text-decoration: underline; text-underline-offset: .18em }
   .practice { background: #f1f0e9 }
   .project-grid { align-items: center } .project-grid h2 { margin-bottom: .35em }
   @media (max-width: 760px) {
     .opening, .album-head, .project-grid, .profiles { grid-template-columns: 1fr; gap: 1.55rem }
     .identity { grid-template-columns: minmax(0, 30%) 1fr }
-    .album-media { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.6rem }
+    .album-media { --album-height: min(52svh,24rem); grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.6rem }
     .album-media img { height: auto; aspect-ratio: 3/4 }
     .album-media figure:last-child { grid-column: 1/-1 }
-    .album-media video { height: min(52svh,24rem); width: auto }
   }
 </style>
