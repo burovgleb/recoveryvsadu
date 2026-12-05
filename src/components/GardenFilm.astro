@@ -9,12 +9,12 @@ interface Props {
 const { title, src, poster, captions, autoplayInView = false } = Astro.props;
 ---
 <div class="garden-film" data-title={title} data-autoplay-in-view={autoplayInView || undefined}>
-  <video src={src} poster={poster} aria-label={title} playsinline muted={autoplayInView} preload="none">
+  <video src={src} poster={poster} aria-label={title} playsinline muted={autoplayInView} preload="none" controls>
     {captions && <track kind="captions" srclang="ru" label="Русские (автоматические)" src={captions} default />}
+    <a href={src}>Посмотреть видео «{title}»</a>
   </video>
   <button type="button" aria-label={`Воспроизвести видео «${title}»`} hidden></button>
 </div>
-<noscript><a href={src}>Посмотреть видео «{title}»</a></noscript>
 
 <script>
   for (const frame of document.querySelectorAll<HTMLElement>('.garden-film')) {
@@ -28,11 +28,12 @@ const { title, src, poster, captions, autoplayInView = false } = Astro.props;
     video.addEventListener('play', () => { started = true; updateLabel(); });
     video.addEventListener('pause', updateLabel);
     video.addEventListener('ended', updateLabel);
-    button.hidden = false;
     button.addEventListener('click', () => {
       if (video.paused || video.ended) video.play().catch(updateLabel);
       else video.pause();
     });
+    video.controls = false;
+    button.hidden = false;
 
     if (frame.hasAttribute('data-autoplay-in-view') && 'IntersectionObserver' in window) {
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

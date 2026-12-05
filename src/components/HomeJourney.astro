@@ -14,6 +14,7 @@ import GardenFilm from './GardenFilm.astro';
   </div>
   <figure>
     <GardenFilm title="Сохранённая ива в саду Даши Буровой" src={media('willow.mp4')} poster={media('willow-poster.webp')} autoplayInView />
+    <figcaption>Нажмите на кадр для просмотра или паузы.</figcaption>
   </figure>
 </section>
 
@@ -69,6 +70,7 @@ import GardenFilm from './GardenFilm.astro';
   cite { display: block; margin-top: .35rem; font-size: .9rem; font-style: normal }
   cite a { text-decoration: underline; text-underline-offset: .2em }
   .story figure { width: min(100%, 35svh, 21rem); justify-self: center }
+  .story figcaption { margin-top: .55rem; color: #506559; font-size: .94rem; line-height: 1.35 }
   .journey { background: #e8ede4 }
   .journey-head, .analysis, .next { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gutter) }
   .analysis, .next { margin-top: clamp(2.4rem, 5vw, 5rem) }
