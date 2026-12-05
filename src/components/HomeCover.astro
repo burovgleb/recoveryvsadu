@@ -31,9 +31,24 @@ const gardenPhoto = media('recovery-garden-path.webp');
   const cover = plaque?.closest<HTMLElement>('.cover');
   const edge = plaque?.querySelector<HTMLElement>('.glass-edge');
   if (cover && plaque && edge) {
-    // Sample the hero around the centre of the plaque, including when the grid changes columns.
     const zoom = 1.045;
-    const updateEdge = () => {
+    edge.style.setProperty('--scene-zoom', String(zoom));
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let start = 0;
+    let distance = 1;
+    let previousProgress = -1;
+    const updateScroll = () => {
+      const progress = motion.matches ? Math.max(0, Math.min(1, (window.scrollY - start) / distance)) : 0;
+      if (progress === previousProgress) return;
+      previousProgress = progress;
+      cover.style.setProperty('--scroll-progress', String(progress));
+    };
+    const measureCover = () => {
+      const bounds = cover.getBoundingClientRect();
+      start = bounds.top + window.scrollY;
+      distance = Math.max(1, bounds.height * .6);
+      updateScroll();
+      // Keep the magnified scene centred on the plaque in either grid layout.
       if (!edge.clientWidth) return;
       const left = (plaque.offsetLeft + plaque.clientLeft) * zoom + edge.clientWidth * (zoom - 1) / 2;
       const top = (plaque.offsetTop + plaque.clientTop) * zoom + edge.clientHeight * (zoom - 1) / 2;
@@ -42,9 +57,13 @@ const gardenPhoto = media('recovery-garden-path.webp');
       edge.style.setProperty('--scene-width', `${cover.clientWidth * zoom}px`);
       edge.style.setProperty('--scene-height', `${cover.clientHeight * zoom}px`);
     };
-    const observer = new ResizeObserver(updateEdge);
+    const observer = new ResizeObserver(measureCover);
     observer.observe(cover);
     observer.observe(edge);
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('pageshow', measureCover);
+    motion.addEventListener('change', updateScroll);
+    measureCover();
   }
 </script>
 
@@ -120,13 +139,19 @@ const gardenPhoto = media('recovery-garden-path.webp');
     :global(html[data-cover="spread"]) .credit { grid-column: 2 }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .garden-photo img { animation: garden-settle 1.8s cubic-bezier(.2,.68,.3,1) }
-    .headline, .plaque { animation: settle-up .8s cubic-bezier(.22,.7,.25,1) backwards }
-    .plaque { animation-delay: .12s }
+    .cover { --plaque-shift: calc(-28px * var(--scroll-progress, 0)); --headline-shift: calc(-18px * var(--scroll-progress, 0)) }
+    .garden-photo img, .glass-edge::before { animation: garden-settle 1.8s cubic-bezier(.2,.68,.3,1) }
+    .headline { translate: 0 var(--headline-shift); animation: settle-up .8s cubic-bezier(.22,.7,.25,1) backwards }
+    .plaque { translate: 0 var(--plaque-shift); animation: glass-appear .8s ease-out .12s backwards }
+    .glass-edge::before { translate: 0 calc(-1 * var(--scene-zoom, 1) * var(--plaque-shift)) }
     .visit span { transition: transform .25s ease }
     .visit:is(:hover,:focus-visible) span { transform: translate(2px,-2px) }
     @keyframes garden-settle { from { transform: scale(1.045) } to { transform: none } }
     @keyframes settle-up { from { opacity: .35; transform: translateY(.9rem) } to { opacity: 1; transform: none } }
+    @keyframes glass-appear { from { opacity: .35 } to { opacity: 1 } }
+    @media (max-width: 760px) {
+      .cover { --plaque-shift: calc(-4px * var(--scroll-progress, 0)); --headline-shift: calc(-7px * var(--scroll-progress, 0)) }
+    }
   }
   @media (max-width: 760px) {
     .cover { grid-template-columns: minmax(0,1fr); min-height: 0; background: #f5f3f0 }
