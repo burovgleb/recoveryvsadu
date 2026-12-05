@@ -15,7 +15,7 @@ import { media } from '../lib/paths';
     </div>
     <div class="plaque">
       <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
-      <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
+      <a class="button visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
     </div>
     <div class="credit">
       <img width="48" height="48" src={media('dasha-garden.webp')} alt="" />
@@ -61,8 +61,8 @@ import { media } from '../lib/paths';
       }
     }
   }
-  .lead { max-width: 48ch; font-size: clamp(1.04rem,1.2vw,1.24rem); line-height: 1.4 }
-  .visit { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 44px; margin-top: .95rem; padding: .68rem 1.3rem; border-radius: 2rem; background: var(--action-bg, #2c5845); color: var(--action-text, white) }
+  .lead { max-width: 48ch; font-size: 1.125rem; line-height: 1.75rem; letter-spacing: .02rem }
+  .visit { justify-content: space-between; gap: .6rem; min-height: 44px; margin-top: .95rem; padding: .68rem 1rem; border-radius: 2rem; background: var(--action-bg, #2c5845); color: var(--action-text, white) }
   .visit:hover { background: var(--action-hover, #204531) }
   .credit { display: inline-flex; align-items: center; gap: .65rem; justify-self: end; text-shadow: 0 1px 5px #142419 }
   .credit img { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 60%) }
@@ -70,7 +70,7 @@ import { media } from '../lib/paths';
   .credit strong { font-size: 1rem; font-weight: 600 }
   .credit small { font-size: .87rem }
   @media (min-width: 761px) {
-    :global(html[data-cover="spread"]) .cover-inner { grid-template-columns: 1.2fr 1fr }
+    :global(html[data-cover="spread"]) .cover-inner { grid-template-columns: minmax(0, 1.2fr) minmax(min(52%, 21rem), 1fr) }
     :global(html[data-cover="spread"]) .headline { grid-column: 1; align-self: center }
     :global(html[data-cover="spread"]) .plaque { justify-self: end }
     :global(html[data-cover="spread"]) .credit { grid-column: 2 }
@@ -94,6 +94,8 @@ import { media } from '../lib/paths';
     .eyebrow { font-size: .68rem; gap: .6rem; letter-spacing: .115em }
     .eyebrow::before { width: 1.6rem }
     .plaque { grid-row: 2; padding: 1.35rem var(--gutter) 0; border: 0; border-radius: 0; background: transparent }
+    .lead { font-size: 1rem; line-height: 1.85 }
+    .visit { gap: .5rem; padding-inline: .75rem }
     .credit { grid-row: 3; justify-self: start; padding: 1.15rem var(--gutter) 1.6rem; color: #2c5845; text-shadow: none }
     .credit img { width: 36px; height: 36px }
     :global(html[data-cover="spread"]) .cover { background: #2c5845 }

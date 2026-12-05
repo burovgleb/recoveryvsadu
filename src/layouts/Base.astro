@@ -40,7 +40,7 @@ const contactTarget = home ? '#visit' : local('#visit');
         {home && <img class="wordmark-light" src={media('brand-light.svg')} width="933" height="58" alt="" />}
       </a>
       <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
-      <a class="header-contact" href={contactTarget}>Обсудить участок</a>
+      <a class:list={['header-contact', { button: !home }]} href={contactTarget}>Обсудить участок</a>
       <details class="mobile-menu"><summary aria-label="Меню"><span class="menu-label">Меню</span><span class="menu-icon" aria-hidden="true"></span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
     </div>
   </header>

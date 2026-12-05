@@ -5,6 +5,9 @@
 }
 *,*:before,*:after{box-sizing:border-box}
 body,p,h1,h2,h3,ul,figure,dl,dd{margin:0}
+:where(main p:not(.kicker,.eyebrow,.byline,.credit,.role,.result),.prose li,.foot-details p){
+  font-weight:300;letter-spacing:.02em;line-height:1.6;
+}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 a:focus-visible,summary:focus-visible{outline:3px solid #bb6f1c;outline-offset:5px}
@@ -17,7 +20,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #bb6f1c;outline-offset:5
 .wordmark{display:inline-block}
 .wordmark img{width:clamp(180px,18.6vw,300px);height:auto}
 .wide-nav{display:flex;gap:clamp(1.6rem,2.8vw,3.4rem);margin-left:auto}
-.wide-nav a,.header-contact,.underlink,.button{font-weight:600}
+.wide-nav a,.underlink{font-weight:600}
 .wide-nav a{position:relative;font-size:1rem;padding:.5rem 0}
 .wide-nav a:after{content:"";position:absolute;bottom:.3rem;left:0;width:0;height:1px;background:currentColor;transition:width .2s}
 .wide-nav a:hover:after,.wide-nav a[aria-current]:after{width:100%}
@@ -50,7 +53,10 @@ h1,h2{line-height:1.01;letter-spacing:-.047em}
 .display-title{font-size:clamp(1.75rem,4.5vw,4rem);font-weight:300;line-height:1.08;letter-spacing:.16em}
 .section-title{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:400;line-height:1.12;letter-spacing:.12em}
 h1 em,h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.062em}
-.button{padding:.83rem 1.8rem;font-size:1.05rem;min-height:48px}
+.button{
+  padding:.83rem 1.8rem;min-height:48px;max-width:100%;font-family:inherit;
+  font-size:.78rem;font-weight:300;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;
+}
 .dark{background:var(--ink);color:white}
 .dispatch{background:#e9eddd}
 .dispatch-inner{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.6rem);padding-block:1.35rem}
@@ -68,7 +74,7 @@ h1 em,h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-s
 .approach-intro{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(3rem,9vw,10rem)}
 h2{font-size:clamp(2.8rem,4.8vw,5.75rem)}
 .intro-copy h2,.process h2{margin:.95rem 0 1.45rem}
-.intro-copy p:not(.kicker),.process dd,.event-copy>p:not(.kicker){font-size:1.18rem;line-height:1.5;color:var(--muted)}
+.intro-copy p:not(.kicker),.process dd,.event-copy>p:not(.kicker){font-size:1.18rem;color:var(--muted)}
 .intro-copy .underlink{margin-top:1.5rem}
 .intro-copy h3{margin-top:1.4rem;font-size:1.45rem;letter-spacing:-.025em}
 .intro-photo img{width:100%;height:clamp(290px,32vw,500px);object-fit:cover;object-position:50% 55%}
@@ -86,7 +92,7 @@ figcaption{font-size:.87rem;color:var(--muted);margin-top:.55rem}
 .card-meta span{font-size:.81rem;font-weight:800;text-transform:uppercase;letter-spacing:.075em}
 .card-meta time{font-size:.86rem}
 .card h3,.event-copy h3{font-size:clamp(1.5rem,2.15vw,2.45rem);line-height:1.12;letter-spacing:-.035em}
-.card>p{color:var(--muted);font-size:1.04rem;line-height:1.42;margin-top:.52rem}
+.card>p{color:var(--muted);font-size:1.04rem;margin-top:.52rem}
 footer{background:#193a29;color:#f3f5e9;padding-block:clamp(3rem,6vw,6.5rem) 1.75rem}
 .foot-main{display:grid;grid-template-columns:1fr .75fr;gap:4rem;align-items:end;margin-bottom:4rem}
 .foot-main h2{margin-top:.85rem}
@@ -102,7 +108,7 @@ footer{background:#193a29;color:#f3f5e9;padding-block:clamp(3rem,6vw,6.5rem) 1.7
 .crumb,.breadcrumbs{display:inline-flex;gap:.7rem;color:var(--muted);font-size:.91rem;margin-bottom:clamp(2.5rem,4vw,4.5rem)}
 .page-intro h1,.article-head h1{margin:.85rem 0 1rem}
 :where(.page-intro) h1{font-size:clamp(3.25rem,6.1vw,7.3rem)}
-.lede{font-size:clamp(1.17rem,1.7vw,1.75rem);max-width:44rem;color:var(--muted);line-height:1.36}
+.lede{font-size:clamp(1.17rem,1.7vw,1.75rem);max-width:44rem;color:var(--muted)}
 .listing,.calendar{padding-bottom:clamp(4rem,7vw,8rem)}
 .calendar-intro h1,.calendar h2{color:#2c5845}
 .calendar h2{margin:0 0 1.4rem}
@@ -145,6 +151,7 @@ footer{background:#193a29;color:#f3f5e9;padding-block:clamp(3rem,6vw,6.5rem) 1.7
 .policy{max-width:80rem;padding-bottom:5rem}
 @media(max-width:760px){
   :root{--mast-height:62px}
+  .button{letter-spacing:.08em}
   .display-title{font-size:clamp(1.625rem,7.2vw,2.125rem);letter-spacing:.08em}
   .section-title{font-size:clamp(1.5625rem,4.8vw,1.6rem);letter-spacing:.075em}
   .wide-nav,.header-contact{display:none}
