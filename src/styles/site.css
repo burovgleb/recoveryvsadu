@@ -191,6 +191,11 @@ footer{background:#193a29;color:#f3f5e9;padding-block:clamp(3rem,6vw,6.5rem) 1.7
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
+@media (max-width:760px) and (scripting:none) {
+  :root:has(.mobile-menu[open]) { --menu-space:min(36svh,15rem);scroll-padding-top:calc(var(--mast-height) + var(--menu-space) + 12px) }
+  .mobile-menu[open] nav { max-height:var(--menu-space) }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal].in-view { animation: reveal-copy .65s cubic-bezier(.2,.65,.28,1) backwards }
   [data-reveal="image"].in-view { animation-name: reveal-photo; animation-duration: .85s }

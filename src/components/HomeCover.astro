@@ -97,5 +97,11 @@ import { media } from '../lib/paths';
     .plaque { grid-row: 2; padding: 1.35rem var(--gutter) 0; border: 0; border-radius: 0; background: transparent }
     .credit { grid-row: 3; justify-self: start; padding: 1.15rem var(--gutter) 1.6rem; color: #2c5845; text-shadow: none }
     .credit img { width: 36px; height: 36px }
+    :global(html[data-cover="spread"]) .cover { background: #2c5845 }
+    :global(html[data-cover="spread"]) .garden-photo { height: clamp(15rem, 37svh, 25rem) }
+    :global(html[data-cover="spread"]) .garden-photo::after { background: linear-gradient(180deg,rgb(10 26 19 / 68%),transparent 40%) }
+    :global(html[data-cover="spread"]) .headline { grid-row: 2; padding-block: 1.5rem 0 }
+    :global(html[data-cover="spread"]) .plaque { grid-row: 3; color: inherit; --action-bg: #f4f3e9; --action-text: #1b3829; --action-hover: #dee9ce }
+    :global(html[data-cover="spread"]) .credit { grid-row: 4; color: inherit }
   }
 </style>
