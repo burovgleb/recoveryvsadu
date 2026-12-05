@@ -8,7 +8,7 @@ const upcoming=items.filter(i=>!expired(i)).reverse();
 const archive=items.filter(expired);
 ---
 <Base title="События в саду" section="events/" description="Календарь и архив встреч RECOVERY* × VSADU — экскурсии, практикумы и волонтёрские дни в живом саду.">
-  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Календарь сада</p><h1>События <em>в саду</em></h1><p class="lede">Экскурсии, практикумы и дни совместной работы в саду RECOVERY*. Здесь можно увидеть, как меняются одни и те же посадки от сезона к сезону.</p></section>
+  <section class="wrap page-intro calendar-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Календарь сада</p><h1>События в саду</h1><p class="lede">Экскурсии, практикумы и дни совместной работы в саду RECOVERY*. Здесь можно увидеть, как меняются одни и те же посадки от сезона к сезону.</p></section>
   <section class="wrap calendar"><h2>Ближайшие встречи</h2><div id="upcoming">{upcoming.map(item=><EventRow item={item}/>)}</div>
     <p class="empty" id="no-upcoming" hidden={upcoming.length>0}>Новые даты появятся здесь и <a href={telegram}>в канале основателей</a>.</p>
     <div class="event-reviews"><EventReviews events={items} /></div>
@@ -28,7 +28,3 @@ const archive=items.filter(expired);
     document.getElementById('archive-section')!.hidden = past.length===0;
   </script>
 </Base>
-
-<style>
-  .event-reviews { margin-top: clamp(2.5rem, 4vw, 4rem) }
-</style>
