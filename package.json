@@ -14,6 +14,7 @@
     "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.10",
     "astro": "7.4.14",
     "yaml": "^2.9.1"
   },

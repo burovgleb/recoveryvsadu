@@ -1,0 +1,54 @@
+<script>
+  for (const frame of document.querySelectorAll<HTMLElement>('.garden-film')) {
+    const video = frame.querySelector('video');
+    if (!video) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    frame.append(button);
+    const hasSound = frame.hasAttribute('data-has-audio');
+    let pausedByUser = false;
+    const updateLabel = () => {
+      let action = 'Приостановить видео';
+      if (video.paused || video.ended) action = hasSound ? 'Воспроизвести со звуком' : 'Воспроизвести видео';
+      button.setAttribute('aria-label', `${action} «${frame.dataset.title}»`);
+    };
+    for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updateLabel);
+    button.addEventListener('click', () => {
+      if (video.paused || video.ended) {
+        pausedByUser = false;
+        video.muted = !hasSound;
+        video.play().catch(updateLabel);
+      } else {
+        pausedByUser = true;
+        video.pause();
+      }
+    });
+    updateLabel();
+    video.controls = false;
+
+    if (!('IntersectionObserver' in window)) continue;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    const syncPlayback = () => {
+      if (!inView || document.hidden || reducedMotion.matches) video.pause();
+      else if (!pausedByUser && video.paused) {
+        video.muted = true;
+        video.play().catch(updateLabel);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .5;
+      syncPlayback();
+    }, { threshold: .5 });
+    observer.observe(frame);
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', syncPlayback);
+  }
+</script>
+
+<style is:global>
+  .garden-film { position: relative; aspect-ratio: 9 / 16; background: #2c5845 }
+  .garden-film video { display: block; width: 100%; height: 100% }
+  .garden-film button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent }
+  .garden-film button:focus-visible { outline: 3px solid #bb6f1c; outline-offset: 4px }
+</style>

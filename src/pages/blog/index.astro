@@ -1,10 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
-import {entries, local} from '../../lib/site';
-const items = await entries('blog');
+import {dateLabel, entries, local, media, urlOf} from '../../lib/site';
+import '../../styles/journal.css';
+const [lead, ...items] = await entries('blog');
 ---
 <Base title="Полевой журнал" section="blog/" description="Статьи команды RECOVERY* × VSADU об экосадах, пермакультуре и наблюдении за землёй.">
-  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Блог RECOVERY* × VSADU</p><h1 class="display-title">Полевой журнал</h1><p class="lede">Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></section>
-  <section class="wrap listing" aria-label="Статьи"><div class="cards">{items.map(item=><Card item={item}/>)}</div></section>
+  <section class="wrap journal-intro">
+    <a class="journal-trail" href={local()}>← Главная</a>
+    <div><h1 class="display-title">Полевой журнал</h1><p>Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></div>
+  </section>
+  <section class="wrap listing journal-list" aria-label="Статьи">
+    {lead && <a href={urlOf(lead)} class="journal-lead">
+      <img src={media(lead.data.cover)} alt={lead.data.coverAlt} width="900" height="600" fetchpriority="high" />
+      <div class="journal-lead-copy">
+        <p class="kicker line">{lead.data.category}</p>
+        <h2>{lead.data.title}</h2>
+        <p>{lead.data.summary}</p>
+        <time datetime={lead.data.date}>{dateLabel(lead.data.date)}</time>
+        <span class="underlink">Читать статью ↗</span>
+      </div>
+    </a>}
+    <div class="cards journal-backlist">{items.map(item=><Card item={item}/>)}</div>
+  </section>
 </Base>

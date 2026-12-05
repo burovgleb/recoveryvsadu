@@ -2,6 +2,10 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Card from './Card.astro';
+import JournalHeader from './JournalHeader.astro';
+import ReadingContents from './ReadingContents.astro';
+import FilmPlayback from './FilmPlayback.astro';
+import '../styles/journal.css';
 import {brand, entries, urlOf, local, media, dateLabel, expired, type Entry} from '../lib/site';
 const {item} = Astro.props as {item: Entry};
 const {Content, headings} = await render(item);
@@ -13,26 +17,29 @@ const related = (await entries(item.collection)).filter(x=> x.id!==item.id).slic
 const original = source && new URL(source);
 const legacy = original && original.hostname === 'recoveryvsadu.ru';
 const sectionName = event ? 'События' : 'Журнал';
-const reading = Math.max(1, Math.ceil((item.body ?? '').split(/\s+/).length / 180));
 ---
 <Base title={title} description={summary} image={cover} type={event?'website':'article'} section={item.collection+'/'}>
-  <div class="wrap article-head">
+  <base slot="head" href={urlOf(item)} />
+  {blog ? <JournalHeader item={blog} /> : <div class="wrap article-head">
     <div class="breadcrumbs"><a href={local()}>Главная</a><span>/</span><a href={local(item.collection+'/')}>{sectionName}</a></div>
     <div class="article-opening"><div>
       <p class="kicker line">{category}</p><h1>{title}</h1><p class="lede">{summary}</p>
-      <div class="byline"><time datetime={date}>{dateLabel(date)}{event?.data.endDate && ' — ' + dateLabel(event.data.endDate)}</time>{blog && <span>{reading} мин чтения</span>}</div>
-      <p class="credit">{blog?.data.author ?? event?.data.location ?? brand}</p>
+      <div class="byline"><time datetime={date}>{dateLabel(date)}{event?.data.endDate && ' — ' + dateLabel(event.data.endDate)}</time></div>
+      <p class="credit">{event?.data.location ?? brand}</p>
       {event && <span class="event-state" data-until={event.data.endDate || date}>{expired(event) ? 'Событие прошло' : 'В календаре'}</span>}
     </div><img data-reveal="image" class="feature-photo" src={media(cover)} width="900" height="700" alt={coverAlt} fetchpriority="high"/></div>
-  </div>
-  <div class="wrap reading-layout">
-    <aside class="sidebar">{toc.length>0 && <nav aria-label="Оглавление"><p class="kicker">Содержание</p><ul>{toc.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}</aside>
-    <article class="prose"><Content/>
+  </div>}
+  <div class:list={['wrap reading-layout', {'journal-layout': blog}]}>
+    {blog ? <aside class="journal-aside"><ReadingContents headings={headings} /></aside> :
+      <aside class="sidebar">{toc.length>0 && <nav aria-label="Оглавление"><p class="kicker">Содержание</p><ul>{toc.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}</aside>}
+    <article class:list={['prose', {'journal-prose': blog}]}><Content/>
       {source && !legacy && <p class="source"><a href={source}>{event ? 'Материалы встречи' : 'Источник'}</a></p>}
       {event?.data.registration && <a class="button dark registration" data-until={event.data.endDate || date} hidden={expired(event)} href={event.data.registration}>Записаться на встречу</a>}
+      {blog && <footer class="article-end"><a class="underlink" href={local('#journey')}>Как проходит анализ территории ↗</a></footer>}
     </article>
   </div>
   {related.length>0 && <section class="journal-band"><div class="wrap editorial-section"><div class="section-top"><h2 class="section-title">{event?'Другие встречи':'Читайте также'}</h2><a class="underlink" href={local(item.collection+'/')}>{event?'Все события':'Весь журнал'}</a></div><div class="cards related">{related.map(entry=><Card item={entry}/>)}</div></div></section>}
+  {blog && <FilmPlayback />}
   <script>
     import { today } from '../lib/day';
     const day = today();

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, local, media } from '../lib/site';
+const {item} = Astro.props as {item: CollectionEntry<'blog'>};
+const {title, summary, author, authorPhoto, authorRole, category, date, cover, coverAlt, coverSource} = item.data;
+const words = (item.body ?? '').replace(/<[^>]*>|\]\([^)]+\)/g, ' ').match(/[\p{L}\p{N}]+(?:[-‑][\p{L}\p{N}]+)*/gu);
+const minutes = Math.max(1, Math.ceil((words?.length ?? 0) / 180));
+---
+<header class="wrap journal-head">
+  <nav class="journal-trail" aria-label="Хлебные крошки"><a href={local('blog/')}>← Полевой журнал</a></nav>
+  <p class="kicker line">{category}</p>
+  <h1>{title}</h1>
+  <p class="journal-summary">{summary}</p>
+  <div class="journal-byline">
+    {authorPhoto && <img src={media(authorPhoto)} alt="" width="46" height="46" />}
+    <div class="signature"><span>{author}</span>{authorRole && <small>{authorRole}</small>}</div>
+    <div class="dateline"><time datetime={date}>{dateLabel(date)}</time><span>{minutes} мин чтения</span></div>
+  </div>
+  <figure class="journal-cover">
+    <img src={media(cover)} width="1200" height="740" alt={coverAlt} fetchpriority="high" />
+    {coverSource && <figcaption>{coverAlt}. <a href={coverSource}>Оригинал фотографии</a></figcaption>}
+  </figure>
+</header>

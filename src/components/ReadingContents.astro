@@ -1,0 +1,79 @@
+---
+import type { MarkdownHeading } from 'astro';
+const {headings} = Astro.props as {headings: MarkdownHeading[]};
+const sections: {heading: MarkdownHeading; children: MarkdownHeading[]}[] = [];
+for (const heading of headings) {
+  const parent = sections.at(-1);
+  if (heading.depth === 2 || (heading.depth === 3 && !parent)) sections.push({heading, children: []});
+  else if (heading.depth === 3) parent?.children.push(heading);
+}
+---
+<div class="reading-progress" aria-hidden="true" hidden><span></span></div>
+{sections.length > 0 && <nav class="reading-contents" aria-label="Оглавление">
+  <p class="kicker">Содержание</p>
+  <button class="contents-toggle" type="button" aria-controls="contents-list" aria-expanded="false" hidden>Содержание <span aria-hidden="true">⌄</span></button>
+  <ul id="contents-list">
+    {sections.map(({heading,children})=><li>
+      <a href={'#'+heading.slug}>{heading.text}</a>
+      {children.length>0 && <ul>{children.map(sub=><li><a href={'#'+sub.slug}>{sub.text}</a></li>)}</ul>}
+    </li>)}
+  </ul>
+</nav>}
+<script>
+  const article = document.querySelector<HTMLElement>('.journal-prose');
+  const progress = document.querySelector<HTMLElement>('.reading-progress');
+  if (article && progress) {
+    const contents = document.querySelector<HTMLElement>('.reading-contents');
+    const toggle = contents?.querySelector<HTMLButtonElement>('.contents-toggle');
+    const list = contents?.querySelector<HTMLElement>('#contents-list');
+    const small = matchMedia('(max-width: 760px)');
+    function expand(open: boolean) {
+      if (!toggle || !list) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      list.hidden = small.matches && !open;
+    }
+    function layout() {
+      if (toggle) toggle.hidden = !small.matches;
+      expand(false);
+    }
+    layout();
+    small.addEventListener('change', layout);
+    toggle?.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && small.matches && toggle?.getAttribute('aria-expanded') === 'true') {
+        expand(false);
+        toggle.focus();
+      }
+    });
+    const links = Array.from(contents?.querySelectorAll<HTMLAnchorElement>('li a') ?? []);
+    const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    // Collapse before native fragment navigation measures the mobile layout.
+    list?.addEventListener('click', event => { if ((event.target as Element).closest('a')) expand(false); });
+    const mast = document.querySelector<HTMLElement>('.mast');
+    let current = -1;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const top = (mast?.offsetHeight ?? 0) + 16;
+      const bounds = article.getBoundingClientRect();
+      const fraction = Math.max(0, Math.min(1, (top - bounds.top) / Math.max(1, bounds.height - innerHeight + top)));
+      progress.hidden = bounds.top > top || bounds.bottom <= top;
+      progress.style.setProperty('--read', String(fraction));
+      let active = -1;
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i] && targets[i]!.getBoundingClientRect().top <= top + 2) active = i;
+      }
+      if (active !== current) {
+        links[current]?.removeAttribute('aria-current');
+        links[active]?.setAttribute('aria-current', 'location');
+        current = active;
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    new ResizeObserver(schedule).observe(article);
+    paint();
+  }
+</script>
