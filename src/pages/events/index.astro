@@ -11,9 +11,9 @@ const archive=items.filter(expired);
   <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Календарь сада</p><h1>События <em>в саду</em></h1><p class="lede">Экскурсии, практикумы и дни совместной работы в саду RECOVERY*. Здесь можно увидеть, как меняются одни и те же посадки от сезона к сезону.</p></section>
   <section class="wrap calendar"><h2>Ближайшие встречи</h2><div id="upcoming">{upcoming.map(item=><EventRow item={item}/>)}</div>
     <p class="empty" id="no-upcoming" hidden={upcoming.length>0}>Новые даты появятся здесь и <a href={telegram}>в канале основателей</a>.</p>
+    <div class="event-reviews"><EventReviews events={items} /></div>
     <div id="archive-section" hidden={!archive.length}><h2>Архив встреч</h2><div id="archive">{archive.map(item=><EventRow item={item}/>)}</div></div>
   </section>
-  <div class="wrap event-reviews"><EventReviews events={items} /></div>
   <script>
     import { today } from '../../lib/day';
     const day = today();
@@ -30,5 +30,5 @@ const archive=items.filter(expired);
 </Base>
 
 <style>
-  .event-reviews { padding-bottom: clamp(4rem, 7vw, 8rem) }
+  .event-reviews { margin-top: clamp(2.5rem, 4vw, 4rem) }
 </style>

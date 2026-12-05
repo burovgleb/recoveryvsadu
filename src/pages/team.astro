@@ -50,8 +50,7 @@ import { local, media } from '../lib/paths';
         <figure><img src={media('team-family-garden.webp')} width="600" height="800" loading="lazy" alt="Злаки вдоль дорожки к купольному дому на закате" /><figcaption>Сад RECOVERY*, сентябрь 2024 года</figcaption></figure>
         <figure class="album-film">
           <GardenFilm title="Даша и Павел за кадром" src={media('founders-in-garden.mp4')}
-            poster={media('founders-in-garden-poster.webp')} captions={media('founders-in-garden.ru.vtt')} />
-          <figcaption>Даша и Павел за кадром. Сняла Ася. Нажмите на кадр, чтобы послушать.</figcaption>
+            poster={media('founders-in-garden-poster.webp')} audio={{ captions: media('founders-in-garden.ru.vtt') }} />
         </figure>
       </div>
       <a class="underlink" href={local('events/')}>Встречи в саду</a>

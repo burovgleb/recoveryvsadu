@@ -3,14 +3,13 @@ interface Props {
   title: string;
   src: string;
   poster: string;
-  captions?: string;
-  autoplayInView?: boolean;
+  audio?: { captions: string };
 }
-const { title, src, poster, captions, autoplayInView = false } = Astro.props;
+const { title, src, poster, audio } = Astro.props;
 ---
-<div class="garden-film" data-title={title} data-autoplay-in-view={autoplayInView || undefined}>
-  <video src={src} poster={poster} aria-label={title} playsinline muted={autoplayInView} preload="none" controls>
-    {captions && <track kind="captions" srclang="ru" label="Русские (автоматические)" src={captions} default />}
+<div class="garden-film" data-title={title} data-has-audio={audio ? '' : undefined}>
+  <video src={src} poster={poster} aria-label={title} playsinline muted preload="none" controls>
+    {audio && <track kind="captions" srclang="ru" label="Русские (автоматические)" src={audio.captions} default />}
     <a href={src}>Посмотреть видео «{title}»</a>
   </video>
   <button type="button" aria-label={`Воспроизвести видео «${title}»`} hidden></button>
@@ -20,33 +19,48 @@ const { title, src, poster, captions, autoplayInView = false } = Astro.props;
   for (const frame of document.querySelectorAll<HTMLElement>('.garden-film')) {
     const video = frame.querySelector('video')!;
     const button = frame.querySelector('button')!;
+    const hasSound = frame.hasAttribute('data-has-audio');
+    let pausedByUser = false;
     const updateLabel = () => {
-      const action = video.paused || video.ended ? 'Воспроизвести' : 'Приостановить';
-      button.setAttribute('aria-label', `${action} видео «${frame.dataset.title}»`);
+      let action = 'Приостановить видео';
+      if (video.paused || video.ended) action = hasSound ? 'Воспроизвести со звуком' : 'Воспроизвести видео';
+      else if (hasSound && video.muted) action = 'Включить звук';
+      button.setAttribute('aria-label', `${action} «${frame.dataset.title}»`);
     };
-    let started = false;
-    video.addEventListener('play', () => { started = true; updateLabel(); });
-    video.addEventListener('pause', updateLabel);
-    video.addEventListener('ended', updateLabel);
+    for (const event of ['play', 'pause', 'ended', 'volumechange']) video.addEventListener(event, updateLabel);
     button.addEventListener('click', () => {
-      if (video.paused || video.ended) video.play().catch(updateLabel);
-      else video.pause();
+      if (video.paused || video.ended) {
+        pausedByUser = false;
+        video.muted = !hasSound;
+        video.play().catch(updateLabel);
+      } else if (hasSound && video.muted) {
+        video.muted = false;
+      } else {
+        pausedByUser = true;
+        video.pause();
+      }
     });
+    updateLabel();
     video.controls = false;
     button.hidden = false;
 
-    if (frame.hasAttribute('data-autoplay-in-view') && 'IntersectionObserver' in window) {
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-        else if (entry.intersectionRatio >= .5 && !started && !reducedMotion.matches) {
-          started = true;
-          video.play().catch(updateLabel);
-        }
-      }, { threshold: [0, .5] });
-      observer.observe(frame);
-      reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) video.pause(); });
-    }
+    if (!('IntersectionObserver' in window)) continue;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = false;
+    const syncPlayback = () => {
+      if (!inView || document.hidden || reducedMotion.matches) video.pause();
+      else if (!pausedByUser && video.paused) {
+        video.muted = true;
+        video.play().catch(updateLabel);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .5;
+      syncPlayback();
+    }, { threshold: .5 });
+    observer.observe(frame);
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', syncPlayback);
   }
 </script>
 
