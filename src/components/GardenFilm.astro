@@ -24,17 +24,14 @@ const { title, src, poster, audio } = Astro.props;
     const updateLabel = () => {
       let action = 'Приостановить видео';
       if (video.paused || video.ended) action = hasSound ? 'Воспроизвести со звуком' : 'Воспроизвести видео';
-      else if (hasSound && video.muted) action = 'Включить звук';
       button.setAttribute('aria-label', `${action} «${frame.dataset.title}»`);
     };
-    for (const event of ['play', 'pause', 'ended', 'volumechange']) video.addEventListener(event, updateLabel);
+    for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updateLabel);
     button.addEventListener('click', () => {
       if (video.paused || video.ended) {
         pausedByUser = false;
         video.muted = !hasSound;
         video.play().catch(updateLabel);
-      } else if (hasSound && video.muted) {
-        video.muted = false;
       } else {
         pausedByUser = true;
         video.pause();
