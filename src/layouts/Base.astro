@@ -1,11 +1,12 @@
 ---
 import {brand, local, media, phone, telegram} from '../lib/site';
 import '../styles/site.css';
-interface Props { title: string; description: string; image?: string; section?: string; type?: string; }
-const {title, description, image = 'hero.webp', section, type = 'website'} = Astro.props;
+interface Props { title: string; description: string; image?: string; section?: string; type?: string; home?: boolean; }
+const {title, description, image = 'hero.webp', section, type = 'website', home = false} = Astro.props;
 const name = title === brand ? brand : title + ' — ' + brand;
 const canonical = new URL(Astro.url.pathname.replace(/\/404\/$/,'/404.html'), Astro.site ?? Astro.url.origin);
 const nav = [['Подход','approach/'], ['События','events/'], ['Журнал','blog/']];
+const contactTarget = home ? '#visit' : '#contacts';
 ---
 <!doctype html>
 <html lang="ru">
@@ -19,16 +20,16 @@ const nav = [['Подход','approach/'], ['События','events/'], ['Жу�
   <meta property="og:url" content={canonical} /><meta property="og:site_name" content={brand} /><meta property="og:locale" content="ru_RU" />
   <meta property="og:image" content={new URL(media(image),canonical).href} /><meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href={media('circe-400.woff2')} as="font" type="font/woff2" crossorigin />
-  <style is:inline set:html={([400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
+  <style is:inline set:html={([300,400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
   <slot name="head" />
 </head>
-<body>
+<body class:list={[{home}]}>
   <a class="skip" href="#main">К содержанию</a>
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную"><img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" /></a>
       <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
-      <a class="header-contact" href="#contacts">Обсудить участок</a>
+      <a class="header-contact" href={contactTarget}>Обсудить участок</a>
       <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{[...nav,['Контакты','#contacts']].map(([label,path])=><a href={path.startsWith('#')?path:local(path)}>{label}</a>)}</nav></details>
     </div>
   </header>

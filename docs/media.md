@@ -12,6 +12,7 @@
 | practice.webp | 1320 × 880 | Два участника весеннего практикума раскладывают мульчу на почве. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-work-BQctD1Uj.jpg) |
 | community.webp | 1320 × 880 | Участники весеннего практикума в саду, между хвойными деревьями. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-group-Cw6qXxjD.jpg) |
 | organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
+| dasha-garden.webp | 144 × 144 | Даша Бурова. Портрет для подписи к фотографии сада, фрагмент общего кадра организаторов. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | soil.webp | 640 × 960 | Руки в садовых перчатках ухаживают за землёй вокруг растения. | [Оригинал](https://demoday.recoveryvsadu.ru/media/how-it-was/photos/199A1839_resized.jpg) |
 | brand.svg | 1273 × 79 | Основная надпись тёмно-зелёным и шалфейным. | [Оригинал](https://static.tildacdn.com/tild6130-3561-4038-b032-306166323538/Group.svg) |
 | brand-light.svg | 933 × 58 | Светлый вариант надписи для тёмного фона. | [Оригинал](https://static.tildacdn.com/tild3363-3436-4435-a435-393964366466/logo-1.svg) |
@@ -21,6 +22,7 @@
 
 На основном сайте и в оформлении Demo Day используется Circe. Здесь сохранены версии шрифта, которые уже обслуживает домен проекта.
 
+- Насыщенность 300 — circe-300.woff2. [Шрифт в исходниках Demo Day](https://github.com/burovgleb/connect-grow-garden/blob/0f3104dd50616c6bcf42008a7cdf5fc92987aa38/src/assets/fonts/circe-300.woff2)
 - Насыщенность 400 — circe-400.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-400-D5EQ-2lC.woff2)
 - Насыщенность 600 — circe-600.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-600-BVrA4Bzg.woff2)
 - Насыщенность 800 — circe-800.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-800-VD2IcWid.woff2)
