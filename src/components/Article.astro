@@ -5,6 +5,7 @@ import Card from './Card.astro';
 import JournalHeader from './JournalHeader.astro';
 import ReadingContents from './ReadingContents.astro';
 import FilmPlayback from './FilmPlayback.astro';
+import ArticleBody from './ArticleBody.astro';
 import '../styles/journal.css';
 import {brand, entries, urlOf, local, media, dateLabel, expired, type Entry} from '../lib/site';
 const {item} = Astro.props as {item: Entry};
@@ -19,7 +20,6 @@ const legacy = original && original.hostname === 'recoveryvsadu.ru';
 const sectionName = event ? 'События' : 'Журнал';
 ---
 <Base title={title} description={summary} image={cover} type={event?'website':'article'} section={item.collection+'/'}>
-  <base slot="head" href={urlOf(item)} />
   {blog ? <JournalHeader item={blog} /> : <div class="wrap article-head">
     <div class="breadcrumbs"><a href={local()}>Главная</a><span>/</span><a href={local(item.collection+'/')}>{sectionName}</a></div>
     <div class="article-opening"><div>
@@ -32,7 +32,7 @@ const sectionName = event ? 'События' : 'Журнал';
   <div class:list={['wrap reading-layout', {'journal-layout': blog}]}>
     {blog ? <aside class="journal-aside"><ReadingContents headings={headings} /></aside> :
       <aside class="sidebar">{toc.length>0 && <nav aria-label="Оглавление"><p class="kicker">Содержание</p><ul>{toc.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}</aside>}
-    <article class:list={['prose', {'journal-prose': blog}]}><Content/>
+    <article class:list={['prose', {'journal-prose': blog}]}><ArticleBody><Content/></ArticleBody>
       {source && !legacy && <p class="source"><a href={source}>{event ? 'Материалы встречи' : 'Источник'}</a></p>}
       {event?.data.registration && <a class="button dark registration" data-until={event.data.endDate || date} hidden={expired(event)} href={event.data.registration}>Записаться на встречу</a>}
       {blog && <footer class="article-end"><a class="underlink" href={local('#journey')}>Как проходит анализ территории ↗</a></footer>}

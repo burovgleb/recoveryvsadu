@@ -1,0 +1,52 @@
+---
+import { parseFragment, serialize, type DefaultTreeAdapterTypes } from 'parse5';
+import { media } from '../lib/paths';
+
+type Element = DefaultTreeAdapterTypes.Element;
+type Parent = DefaultTreeAdapterTypes.ParentNode;
+const body = parseFragment(await Astro.slots.render('default'));
+const mediaPrefix = '../../media/';
+
+function children(parent: Parent, tag: string) {
+  return parent.childNodes.filter((child): child is Element => 'tagName' in child && child.tagName === tag);
+}
+function textOf(element: Element): string {
+  return element.childNodes.map(child => 'value' in child ? child.value : 'tagName' in child ? textOf(child) : '').join('');
+}
+function setAttribute(element: Element, name: string, value: string) {
+  const attr = element.attrs.find(attr => attr.name === name);
+  if (attr) attr.value = value;
+  else element.attrs.push({name, value});
+}
+function labelColumns(table: Element) {
+  const head = children(table, 'thead')[0];
+  const row = head && children(head, 'tr')[0];
+  if (!row) return;
+  const columns = children(row, 'th');
+  const labels = columns.map(column => textOf(column).trim());
+  const rows = children(table, 'tbody').flatMap(group => children(group, 'tr'));
+  const cells = rows.map(row => children(row, 'td'));
+  const hasSpans = [...columns, ...cells.flat()].some(cell => cell.attrs.some(attr => attr.name === 'colspan' || attr.name === 'rowspan'));
+  // Only simple one-heading-per-column tables can be stacked without losing relationships.
+  if (!labels.length || labels.some(label => !label) || children(head, 'tr').length !== 1 || hasSpans) return;
+  if (cells.some(row => row.length !== labels.length)) return;
+  setAttribute(table, 'data-labelled', 'true');
+  columns.forEach(column => setAttribute(column, 'scope', 'col'));
+  for (const row of cells) row.forEach((cell, i) => setAttribute(cell, 'data-label', labels[i]));
+}
+function prepare(parent: Parent) {
+  for (const child of parent.childNodes) {
+    if (!('tagName' in child)) continue;
+    if (child.tagName === 'table') labelColumns(child);
+    for (const attr of child.attrs) {
+      if (['src','href','poster'].includes(attr.name) && attr.value.startsWith(mediaPrefix)) {
+        attr.value = media(attr.value.slice(mediaPrefix.length));
+      }
+      if (attr.name === 'srcset') attr.value = attr.value.replace(/(^|,\s*)\.\.\/\.\.\/media\//g, (_, prefix) => prefix + media(''));
+    }
+    prepare(child);
+  }
+}
+prepare(body);
+---
+<Fragment set:html={serialize(body)} />
