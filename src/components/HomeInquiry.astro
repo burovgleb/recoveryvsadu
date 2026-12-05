@@ -1,6 +1,7 @@
 ---
 import { local, phone } from '../lib/site';
 
+const phonePattern = String.raw`\+?(?:[\s\(\)\-\.]*[0-9]){7,15}[\s\(\)\-\.]*`;
 const options = [
   { id: 'visit', title: 'Заказать выезд', form: 'Заявка на выезд', note: 'Менеджер свяжется с вами и согласует выезд. После анализа у вас останется брошюра с выводами по участку. Продолжать ли работу над проектом сада, решаете вы.' },
   { id: 'example', title: 'Получить пример анализа', form: 'Запрос примера анализа', note: 'Пример придёт сразу на почту или в Telegram. Затем менеджер свяжется с вами, чтобы обсудить участок.' },
@@ -18,15 +19,16 @@ const options = [
         <summary id={id}>{title}<span aria-hidden="true" class="toggle"></span></summary>
         <p>{note}</p>
         <form method="dialog" aria-label={form}>
+          <small>Демонстрационная форма. Отправка заявки и брошюры отключена. Для проверки введите тестовые контакты.</small>
           <label>Электронная почта<input type="email" name="email" autocomplete="email" required /></label>
-          <label>Телефон<input type="tel" name="phone" autocomplete="tel" minlength="7" required /></label>
+          <label>Телефон<input type="tel" name="phone" autocomplete="tel" pattern={phonePattern} title="Введите от 7 до 15 цифр. Можно использовать плюс, пробелы, скобки и дефисы." required /></label>
           {id === 'example' && <fieldset>
             <legend>Куда прислать брошюру?</legend>
             <label><input type="radio" name="delivery" value="email" checked /> На почту</label>
             <label><input type="radio" name="delivery" value="telegram" /> В Telegram</label>
           </fieldset>}
           <div class="consent"><label><input type="checkbox" required /> Даю согласие на обработку персональных данных.</label> <a href={local('policy/')}>Политика обработки данных</a></div>
-          <small>В этом макете используются тестовые контакты. Для связи с командой — <a href={phone}>+7 812 905-91-96</a>.</small>
+          <small>Связаться с командой можно по телефону <a href={phone}>+7 812 905-91-96</a>.</small>
           <button class="button dark" type="submit">{id === 'visit' ? 'Оставить заявку на выезд' : 'Получить пример'}</button>
           <p class="result" role="status"></p>
         </form>
@@ -52,9 +54,24 @@ const options = [
   document.querySelectorAll<HTMLAnchorElement>('a[href="#visit"],a[href="#example"]').forEach(link => {
     link.addEventListener('click', () => { if (link.hash === location.hash) openRequest(); });
   });
+  document.querySelectorAll<HTMLDetailsElement>('.inquiry details').forEach(details => {
+    const summary = details.querySelector('summary')!;
+    summary.addEventListener('click', () => {
+      if (!details.open) history.replaceState(history.state, '', '#' + summary.id);
+    });
+  });
   document.querySelectorAll<HTMLFormElement>('.inquiry form').forEach(form => {
     const result = form.querySelector<HTMLElement>('[role="status"]')!;
-    form.addEventListener('input', () => { result.textContent = ''; });
+    form.addEventListener('input', event => {
+      result.textContent = '';
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || !['email', 'phone'].includes(input.name)) return;
+      const sibling = document.querySelector<HTMLInputElement>(`.inquiry details:not([open]) input[name="${input.name}"]`);
+      if (sibling) {
+        sibling.value = input.value;
+        sibling.form!.querySelector('[role="status"]')!.textContent = '';
+      }
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       const channel = new FormData(form).get('delivery');
@@ -82,6 +99,7 @@ const options = [
   fieldset { margin: .8rem 0; padding: 0; border: 0 } fieldset label { display: inline-block; margin: .4rem .9rem .2rem 0 }
   .consent { margin: .8rem 0; font-size: .95rem } .consent a { text-decoration: underline }
   small { display: block; max-width: 55ch; color: #506559; font-size: .87rem }
+  form > small:first-child { margin-bottom: 1rem }
   small a { text-decoration: underline; white-space: nowrap }
   button { margin-top: 1rem; border: 0; font: inherit; cursor: pointer }
   .result:not(:empty) { margin-top: .9rem }
