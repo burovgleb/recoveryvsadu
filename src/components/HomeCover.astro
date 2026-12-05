@@ -1,5 +1,5 @@
 ---
-import { local, media } from '../lib/paths';
+import { media } from '../lib/paths';
 ---
 
 <section class="cover" aria-labelledby="cover-title">
@@ -9,16 +9,18 @@ import { local, media } from '../lib/paths';
       alt="Деревянная дорожка ведёт сквозь осенние злаки к купольному дому в саду RECOVERY*" />
   </picture>
   <div class="copy">
-    <p class="eyebrow">Частные экосады</p>
-    <h1 id="cover-title">Сад начинается<br />с вашей земли</h1>
-    <p class="lead">Проектируем и создаём сады. Приезжаем на участок до начала строительства дома, чтобы понять, что стоит сохранить.</p>
-    <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
+    <p class="eyebrow">Проектируем и создаём частные экосады</p>
+    <h1 id="cover-title">Каким будет вид<br />из вашего окна?</h1>
+    <p class="lead">До начала строительства дома поможем решить, какие деревья сохранить и где проедет техника. После выезда вы получите брошюру с рекомендациями для вашего участка.</p>
+    <div class="actions">
+      <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
+      <a class="story-link" href="#willow">История ивы <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <a class="credit" href={local('approach/#team')}>
+  <div class="credit">
     <img width="48" height="48" src={media('dasha-garden.webp')} alt="" />
     <span><strong>Сад RECOVERY*</strong><small>Даша Бурова, хозяйка сада</small></span>
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>
+  </div>
 </section>
 
 <style>
@@ -57,9 +59,11 @@ import { local, media } from '../lib/paths';
     letter-spacing: -.025em;
   }
   .lead { max-width: 35ch; font-size: clamp(1.06rem, 1.35vw, 1.38rem); line-height: 1.42 }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.35rem; margin-top: 1.4rem }
+  .story-link { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em }
   .visit {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-    margin-top: 1.4rem; padding: .8rem 1.35rem; min-height: 48px;
+    padding: .8rem 1.35rem; min-height: 48px;
     border-radius: 2rem; background: var(--forest); color: white; font-weight: 400;
   }
   .visit:hover { background: #204531 }
@@ -72,8 +76,6 @@ import { local, media } from '../lib/paths';
   .credit strong, .credit small { display: block }
   .credit strong { font-size: 1rem; font-weight: 600 }
   .credit small { font-size: .85rem }
-  .arrow { align-self: flex-start }
-  .credit:hover strong { text-decoration: underline; text-underline-offset: .18em }
 
   :global(html[data-cover="spread"]) .cover { grid-template-columns: 1fr 1.04fr; align-items: stretch }
   :global(html[data-cover="spread"]) .garden-photo { position: relative; grid-area: 1/2; min-width: 0 }

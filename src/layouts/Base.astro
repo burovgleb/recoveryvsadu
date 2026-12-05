@@ -6,7 +6,7 @@ const {title, description, image = 'hero.webp', section, type = 'website', home 
 const name = title === brand ? brand : title + ' — ' + brand;
 const canonical = new URL(Astro.url.pathname.replace(/\/404\/$/,'/404.html'), Astro.site ?? Astro.url.origin);
 const nav = [['Подход','approach/'], ['События','events/'], ['Журнал','blog/']];
-const contactTarget = home ? '#visit' : '#contacts';
+const contactTarget = home ? '#visit' : local('#visit');
 ---
 <!doctype html>
 <html lang="ru">
@@ -30,14 +30,14 @@ const contactTarget = home ? '#visit' : '#contacts';
       <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную"><img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" /></a>
       <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
       <a class="header-contact" href={contactTarget}>Обсудить участок</a>
-      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{[...nav,['Контакты','#contacts']].map(([label,path])=><a href={path.startsWith('#')?path:local(path)}>{label}</a>)}</nav></details>
+      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
     </div>
   </header>
   <main id="main"><slot /></main>
   <footer id="contacts">
     <div class="wrap"><div class="foot-main">
       <div><p class="kicker light">Контакты</p><h2>Поговорим<br/>о вашем саде<span>.</span></h2></div>
-      <div class="foot-details"><p>Расскажите, где находится участок и что вы хотите в нём изменить.</p><a class="foot-phone" href={phone}>+7 812 905-91-96</a><a class="foot-tg" href={telegram}>Канал основателей в Telegram</a></div>
+      <div class="foot-details"><p>Расскажите, где находится участок и какой сад вы хотите видеть рядом с домом.</p><a class="foot-phone" href={phone}>+7 812 905-91-96</a><a class="foot-tg" href={telegram}>Канал основателей в Telegram</a></div>
     </div><div class="foot-base"><a class="wordmark" href={local()}><img src={media('brand-light.svg')} width="933" height="58" loading="lazy" alt="RECOVERY* × VSADU" /></a><a href={local('events/')}>События</a><a href={local('blog/')}>Журнал</a><a href={local('policy/')}>Конфиденциальность</a></div></div>
   </footer>
   <script>

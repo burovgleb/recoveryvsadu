@@ -13,6 +13,8 @@
 | community.webp | 1320 × 880 | Участники весеннего практикума в саду, между хвойными деревьями. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-group-Cw6qXxjD.jpg) |
 | organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | dasha-garden.webp | 144 × 144 | Даша Бурова. Портрет для подписи к фотографии сада, фрагмент общего кадра организаторов. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
+| willow.mp4 | 576 × 1024 | 30 секунд. Сохранённая ива в саду Даши Буровой, сентябрь 2024 года. | [Ролик и рассказ семьи](https://t.me/vsadupeople/198) |
+| willow-poster.webp | 720 × 1280 | Кадр ролика, который виден перед воспроизведением. | [Оригинал](https://t.me/vsadupeople/198) |
 | soil.webp | 640 × 960 | Руки в садовых перчатках ухаживают за землёй вокруг растения. | [Оригинал](https://demoday.recoveryvsadu.ru/media/how-it-was/photos/199A1839_resized.jpg) |
 | brand.svg | 1273 × 79 | Основная надпись тёмно-зелёным и шалфейным. | [Оригинал](https://static.tildacdn.com/tild6130-3561-4038-b032-306166323538/Group.svg) |
 | brand-light.svg | 933 × 58 | Светлый вариант надписи для тёмного фона. | [Оригинал](https://static.tildacdn.com/tild3363-3436-4435-a435-393964366466/logo-1.svg) |

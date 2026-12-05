@@ -1,0 +1,89 @@
+---
+import { local, phone } from '../lib/site';
+
+const options = [
+  { id: 'visit', title: 'Заказать выезд', form: 'Заявка на выезд', note: 'Менеджер свяжется с вами и согласует выезд. После анализа у вас останется брошюра с выводами по участку. Продолжать ли работу над проектом сада, решаете вы.' },
+  { id: 'example', title: 'Получить пример анализа', form: 'Запрос примера анализа', note: 'Пример придёт сразу на почту или в Telegram. Затем менеджер свяжется с вами, чтобы обсудить участок.' },
+];
+---
+<section class="wrap inquiry" aria-labelledby="inquiry-title">
+  <div class="intro">
+    <p class="kicker line">Анализ территории</p>
+    <h2 id="inquiry-title">Ваш участок<br />до стройки</h2>
+    <p>Хотите обсудить свою землю — пригласите нас на участок. Если пока присматриваетесь, начните с примера брошюры.</p>
+  </div>
+  <div class="choices">
+    {options.map(({ id, title, form, note }) => (
+      <details name="inquiry-mode" open={id === 'visit'}>
+        <summary id={id}>{title}<span aria-hidden="true" class="toggle"></span></summary>
+        <p>{note}</p>
+        <form method="dialog" aria-label={form}>
+          <label>Электронная почта<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Телефон<input type="tel" name="phone" autocomplete="tel" minlength="7" required /></label>
+          {id === 'example' && <fieldset>
+            <legend>Куда прислать брошюру?</legend>
+            <label><input type="radio" name="delivery" value="email" checked /> На почту</label>
+            <label><input type="radio" name="delivery" value="telegram" /> В Telegram</label>
+          </fieldset>}
+          <div class="consent"><label><input type="checkbox" required /> Даю согласие на обработку персональных данных.</label> <a href={local('policy/')}>Политика обработки данных</a></div>
+          <small>В этом макете используются тестовые контакты. Для связи с командой — <a href={phone}>+7 812 905-91-96</a>.</small>
+          <button class="button dark" type="submit">{id === 'visit' ? 'Оставить заявку на выезд' : 'Получить пример'}</button>
+          <p class="result" role="status"></p>
+        </form>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Links from the cover, the journey and other pages select the same native disclosure.
+  function openRequest() {
+    if (location.hash !== '#visit' && location.hash !== '#example') return;
+    const summary = document.getElementById(location.hash.slice(1));
+    const details = summary?.closest('details');
+    if (details && summary) {
+      details.open = true;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
+    }
+  }
+  openRequest();
+  window.addEventListener('hashchange', openRequest);
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#visit"],a[href="#example"]').forEach(link => {
+    link.addEventListener('click', () => { if (link.hash === location.hash) openRequest(); });
+  });
+  document.querySelectorAll<HTMLFormElement>('.inquiry form').forEach(form => {
+    const result = form.querySelector<HTMLElement>('[role="status"]')!;
+    form.addEventListener('input', () => { result.textContent = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const channel = new FormData(form).get('delivery');
+      result.textContent = channel
+        ? 'Проверка запроса пройдена. Выбранный способ — ' + (channel === 'telegram' ? 'Telegram.' : 'электронная почта.') + ' Отправка брошюры будет доступна после подключения сервиса.'
+        : 'Проверка заявки пройдена. В рабочей версии менеджер получит контакты и согласует выезд.';
+    });
+  });
+</script>
+
+<style>
+  .inquiry { display: grid; grid-template-columns: 1fr minmax(18rem,.85fr); gap: var(--gutter); padding-block: clamp(3.5rem, 6vw, 6rem); align-items: start }
+  .intro h2 { margin: .25em 0; color: #2c5845; font-weight: 300; letter-spacing: -.03em }
+  .intro p:not(.kicker) { font-size: 1.2rem; max-width: 38ch }
+  details { border-top: 1px solid #a2b3a6; padding-bottom: .35rem }
+  details:last-child { border-bottom: 1px solid #a2b3a6 }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: .8rem; cursor: pointer; list-style: none; min-height: 52px; font-size: 1.35rem; color: #2c5845; scroll-margin-top: 1rem }
+  summary::-webkit-details-marker { display: none }
+  .toggle::before { content: '+' }
+  details[open] .toggle::before { content: '−' }
+  details > p { margin: .3rem 0 1rem; max-width: 45ch }
+  form { padding-bottom: 1.25rem }
+  form > label { display: grid; gap: .2rem; margin-bottom: .8rem }
+  form > label input { min-width: 0; padding: .65rem; border: 1px solid #85978b; background: #fffdf9; font: inherit }
+  fieldset { margin: .8rem 0; padding: 0; border: 0 } fieldset label { display: inline-block; margin: .4rem .9rem .2rem 0 }
+  .consent { margin: .8rem 0; font-size: .95rem } .consent a { text-decoration: underline }
+  small { display: block; max-width: 55ch; color: #506559; font-size: .87rem }
+  small a { text-decoration: underline; white-space: nowrap }
+  button { margin-top: 1rem; border: 0; font: inherit; cursor: pointer }
+  .result:not(:empty) { margin-top: .9rem }
+  @media (max-width: 760px) { .inquiry { grid-template-columns: 1fr; gap: 1.5rem } }
+</style>

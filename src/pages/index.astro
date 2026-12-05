@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import EventDispatch from '../components/EventDispatch.astro';
 import HomeCover from '../components/HomeCover.astro';
-import {entries, media, local, phone} from '../lib/site';
+import HomeJourney from '../components/HomeJourney.astro';
+import HomeInquiry from '../components/HomeInquiry.astro';
+import {entries, local} from '../lib/site';
 const posts = (await entries('blog')).slice(0,3);
 const events = await entries('events');
 ---
@@ -14,28 +16,19 @@ const events = await entries('events');
     }
   </script>
   <HomeCover />
-  <EventDispatch events={events}/>
-  <section class="wrap editorial-section approach-intro">
-    <div class="intro-copy"><p class="kicker line">Подход</p><h2>Сначала земля.<br/><em>Потом проект.</em></h2><p>Прежде чем чертить дорожки и выбирать растения, мы смотрим, как живёт участок. Где задерживается вода, откуда приходит ветер, что уже растёт под ногами.</p><a class="underlink" href={local('approach/')}>Как мы работаем с участком</a></div>
-    <figure class="intro-photo"><img loading="lazy" src={media('greenhouse.webp')} alt="Оранжерея за цветущими многолетниками в саду RECOVERY*" width="929" height="1000"/><figcaption>Оранжерея в саду RECOVERY*</figcaption></figure>
+  <HomeJourney />
+  <HomeInquiry />
+  <section aria-labelledby="meet-title" class="meet">
+    <div class="wrap meet-intro">
+      <div><p class="kicker line">События</p><h2 id="meet-title">Встретиться в саду</h2></div>
+      <div><p>В волонтёрские дни Даша открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p><a class="underlink" href="https://t.me/vsadupeople/466">Что запомнилось участникам апрельской встречи ↗</a></div>
+    </div>
+    <EventDispatch events={events} />
   </section>
   <section class="journal-band"><div class="wrap editorial-section">
     <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2>Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
     <div class="cards">{posts.map(item=><Card item={item}/>)}</div>
   </div></section>
-  <section class="wrap editorial-section visit-section" id="visit" aria-labelledby="visit-title" tabindex="-1">
-    <div>
-      <p class="kicker line">Анализ территории</p>
-      <h2 id="visit-title">Заявка на выезд</h2>
-      <p>Менеджер свяжется с вами и согласует выезд на участок.</p>
-    </div>
-    <form method="dialog" aria-labelledby="visit-title">
-      <label>Электронная почта<input type="email" autocomplete="email" /></label>
-      <label>Телефон<input type="tel" autocomplete="tel" /></label>
-      <p>Форма для просмотра. Сейчас связаться с командой можно по телефону <a href={phone}>+7 812 905-91-96</a>.</p>
-      <button type="submit" disabled>Отправить заявку</button>
-    </form>
-  </section>
   <script>
     import {local} from '../lib/paths';
     const jump = () => {
@@ -48,12 +41,10 @@ const events = await entries('events');
 </Base>
 
 <style>
-  .visit-section { display: grid; grid-template-columns: 1fr minmax(16rem, 27rem); gap: var(--gutter); align-items: start }
-  .visit-section h2 { margin-block: .24em; color: #2c5845; font-weight: 300 }
-  .visit-section label { display: grid; gap: .2rem; margin-bottom: .8rem }
-  .visit-section input { min-width: 0; padding: .65rem; border: 1px solid #85978b; background: #fffdf9; font: inherit }
-  .visit-section form p { color: #506559; font-size: .95rem }
-  .visit-section form a { text-decoration: underline; white-space: nowrap }
-  .visit-section button { padding: .65rem 1.25rem; margin-top: .9rem; border: 1px solid #bcc7bb; border-radius: 2rem; font: inherit }
-  @media (max-width: 700px) { .visit-section { grid-template-columns: 1fr } }
+  .meet { border-top: 1px solid #bac7b8 }
+  .meet-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--gutter); padding-block: clamp(2.6rem, 5vw, 5rem) }
+  .meet-intro h2 { margin-top: .25em; font-weight: 300; color: #2c5845 }
+  .meet-intro > div > p:not(.kicker) { max-width: 45ch; font-size: 1.2rem }
+  .meet-intro .underlink { margin-top: .8rem }
+  @media (max-width: 760px) { .meet-intro { grid-template-columns: 1fr; gap: 1rem } }
 </style>
