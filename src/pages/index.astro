@@ -23,7 +23,7 @@ const events = await entries('events');
   <HomeManifesto />
   <section aria-labelledby="meet-title" class="meet">
     <div class="wrap meet-intro">
-      <div><p class="kicker line">События</p><h2 id="meet-title">Встретиться в саду</h2></div>
+      <div><p class="kicker line">События</p><h2 id="meet-title" class="section-title">Встретиться в саду</h2></div>
       <div class="meet-hosts">
         <p>В волонтёрские дни Даша Бурова открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p>
         <a class="underlink" href={local('team/')}>Познакомиться с основателями</a>
@@ -39,7 +39,7 @@ const events = await entries('events');
     <EventDispatch events={events} />
   </section>
   <section class="journal-band"><div class="wrap editorial-section">
-    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2>Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
+    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2 class="section-title">Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
     <div class="cards">{posts.map(item=><Card item={item}/>)}</div>
   </div></section>
   <script>
@@ -56,7 +56,7 @@ const events = await entries('events');
 <style>
   .meet { border-top: 1px solid #bac7b8 }
   .meet-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--gutter); padding-block: clamp(2.6rem, 5vw, 5rem) }
-  .meet-intro h2 { margin-top: .25em; font-weight: 300; color: #2c5845 }
+  .meet-intro h2 { margin-top: .25em; color: #2c5845 }
   .meet-hosts p { max-width: 45ch; font-size: 1.2rem }
   .meet-hosts .underlink { margin-top: .75rem }
   .guest { grid-column: 1/-1; display: grid; grid-template-columns: clamp(85px,15vw,165px) 1fr; gap: clamp(1rem,3vw,3rem); align-items: center; max-width: 62rem; margin: 0 }

@@ -5,6 +5,6 @@ import {entries, local} from '../../lib/site';
 const items = await entries('blog');
 ---
 <Base title="Полевой журнал" section="blog/" description="Статьи команды RECOVERY* × VSADU об экосадах, пермакультуре и наблюдении за землёй.">
-  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Блог RECOVERY* × VSADU</p><h1>Полевой <em>журнал</em></h1><p class="lede">Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></section>
+  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Блог RECOVERY* × VSADU</p><h1 class="display-title">Полевой журнал</h1><p class="lede">Истории из сада, наблюдения за землёй и решения, которые можно попробовать на своём участке.</p></section>
   <section class="wrap listing" aria-label="Статьи"><div class="cards">{items.map(item=><Card item={item}/>)}</div></section>
 </Base>

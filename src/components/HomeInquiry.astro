@@ -5,7 +5,7 @@ const phonePattern = String.raw`\+?(?:[\s\(\)\-\.]*[0-9]){7,15}[\s\(\)\-\.]*`;
 ---
 <section id="visit" class="wrap inquiry" aria-labelledby="inquiry-title" tabindex="-1">
   <div>
-    <h2 id="inquiry-title">Заказать анализ территории</h2>
+    <h2 class="section-title" id="inquiry-title">Заказать анализ территории</h2>
     <p class="intro">Оставьте контакты. Менеджер свяжется с вами и согласует выезд на участок.</p>
   </div>
   <form method="dialog" aria-label="Заявка на выезд">
@@ -33,7 +33,7 @@ const phonePattern = String.raw`\+?(?:[\s\(\)\-\.]*[0-9]){7,15}[\s\(\)\-\.]*`;
 
 <style>
   .inquiry { display: grid; grid-template-columns: 1fr minmax(18rem,.85fr); gap: var(--gutter); align-items: start; padding-block: clamp(3.5rem,6vw,6rem) }
-  h2 { color: #2c5845; font-weight: 300; letter-spacing: -.03em; max-width: 13ch }
+  h2 { color: #2c5845; max-width: 21ch }
   .intro { margin-top: 1rem; font-size: 1.2rem; max-width: 39ch }
   .demo-note { margin-bottom: 1rem; font-size: .9rem; color: #506559 }
   .field { display: grid; gap: .25rem; margin-bottom: .8rem }

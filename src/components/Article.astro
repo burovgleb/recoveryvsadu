@@ -32,7 +32,7 @@ const reading = Math.max(1, Math.ceil((item.body ?? '').split(/\s+/).length / 18
       {event?.data.registration && <a class="button dark registration" data-until={event.data.endDate || date} hidden={expired(event)} href={event.data.registration}>Записаться на встречу</a>}
     </article>
   </div>
-  {related.length>0 && <section class="journal-band"><div class="wrap editorial-section"><div class="section-top"><h2>{event?'Другие встречи':'Читайте также'}</h2><a class="underlink" href={local(item.collection+'/')}>{event?'Все события':'Весь журнал'}</a></div><div class="cards related">{related.map(entry=><Card item={entry}/>)}</div></div></section>}
+  {related.length>0 && <section class="journal-band"><div class="wrap editorial-section"><div class="section-top"><h2 class="section-title">{event?'Другие встречи':'Читайте также'}</h2><a class="underlink" href={local(item.collection+'/')}>{event?'Все события':'Весь журнал'}</a></div><div class="cards related">{related.map(entry=><Card item={entry}/>)}</div></div></section>}
   <script>
     import { today } from '../lib/day';
     const day = today();

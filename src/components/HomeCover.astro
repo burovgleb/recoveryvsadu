@@ -11,7 +11,7 @@ import { media } from '../lib/paths';
   <div class="wrap cover-inner">
     <div class="headline">
       <p class="eyebrow">Создаем устойчивые экосистемы</p>
-      <h1 id="cover-title">Сад начинается<br /> с вашей земли</h1>
+      <h1 id="cover-title" class="display-title">Сад начинается<br /> с вашей земли</h1>
     </div>
     <div class="plaque">
       <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
@@ -45,7 +45,7 @@ import { media } from '../lib/paths';
   .headline { grid-column: 1/-1 }
   .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: clamp(.72rem,.85vw,.88rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase }
   .eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: #d2e1b6 }
-  h1 { margin: .2em 0 0 -.035em; font: 300 clamp(3.7rem, 6.25vw, 7.6rem)/.99 Circe, sans-serif; letter-spacing: -.045em; text-shadow: 0 2px 20px rgb(14 28 18 / 18%) }
+  h1 { margin: .2em 0 0; text-shadow: 0 2px 20px rgb(14 28 18 / 18%) }
   .plaque {
     justify-self: start; max-width: 39rem; padding: clamp(1.1rem, 1.7vw, 1.7rem) clamp(1.3rem, 2vw, 2rem);
     color: #172e22; background: #eeeee4; border: 1px solid rgb(255 255 255 / 48%); border-radius: 4px;
@@ -93,7 +93,6 @@ import { media } from '../lib/paths';
     .headline { position: relative; align-self: end; padding: 0 var(--gutter) 1.7rem }
     .eyebrow { font-size: .68rem; gap: .6rem; letter-spacing: .115em }
     .eyebrow::before { width: 1.6rem }
-    h1 { font-size: clamp(2.9rem, 8.5vw, 4.1rem) }
     .plaque { grid-row: 2; padding: 1.35rem var(--gutter) 0; border: 0; border-radius: 0; background: transparent }
     .credit { grid-row: 3; justify-self: start; padding: 1.15rem var(--gutter) 1.6rem; color: #2c5845; text-shadow: none }
     .credit img { width: 36px; height: 36px }

@@ -5,7 +5,7 @@ import GardenFilm from './GardenFilm.astro';
 
 <section id="willow" class="wrap story" aria-labelledby="willow-title">
   <div class="story-copy" data-reveal>
-    <h2 id="willow-title">Ива за окном</h2>
+    <h2 class="section-title" id="willow-title">Ива за окном</h2>
     <p>Когда Даша Бурова с семьёй обустраивала сад, дикую иву советовали убрать. Семья настояла, чтобы дерево оставили. Прошли годы, а посаженные тогда крупномеры так и не догнали иву. Теперь её крона образует верхний ярус сада. Семья видит её из гостиной, а для птиц она стала укрытием.</p>
     <blockquote>
       <p>«Мы уверены, что у природы и человека одно „хорошо“ на двоих».</p>
@@ -20,7 +20,7 @@ import GardenFilm from './GardenFilm.astro';
 <section id="journey" class="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="journey-head" data-reveal>
-      <h2 id="journey-title">Как сохранить «вашу иву»?</h2>
+      <h2 class="section-title" id="journey-title">Как сохранить «вашу иву»?</h2>
       <p>Куда уходит дождевая вода? Какие места пересохнут, если проложить дренаж? На одном из выездов мы предложили сохранить русло ручья и устроить у него дождевой сад с местом для прогулок. Такие решения стоит обсудить до выравнивания участка.</p>
     </div>
     <div class="analysis">
@@ -61,7 +61,7 @@ import GardenFilm from './GardenFilm.astro';
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .8fr);
     align-items: center; gap: clamp(2rem, 7vw, 7rem); max-width: 1220px;
   }
-  h2 { color: #2c5845; font: 300 clamp(2.65rem, 4.5vw, 5rem)/1.05 Circe, sans-serif; letter-spacing: -.025em }
+  h2 { color: #2c5845 }
   .story-copy h2 { margin: .22em 0 .32em }
   .story-copy > p:not(.kicker), .journey-head p { max-width: 45ch; font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.45 }
   blockquote { border-left: 1px solid #9ac087; margin: 1.5rem 0; padding-left: 1rem; color: #2c5845 }

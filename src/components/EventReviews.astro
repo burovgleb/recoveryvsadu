@@ -7,7 +7,7 @@ interface Props { events: CollectionEntry<'events'>[] }
 const { events } = Astro.props;
 ---
 <section id="reviews" aria-labelledby="reviews-title" class="reviews">
-  <h2 id="reviews-title">Отзывы участников</h2>
+  <h2 id="reviews-title" class="section-title">Отзывы участников</h2>
   <div class="voices">
     {eventReviews.map(review => {
       const event = events.find(item => item.id === review.event);
