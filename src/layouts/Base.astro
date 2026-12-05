@@ -5,7 +5,7 @@ interface Props { title: string; description: string; image?: string; section?: 
 const {title, description, image = 'hero.webp', section, type = 'website', home = false} = Astro.props;
 const name = title === brand ? brand : title + ' — ' + brand;
 const canonical = new URL(Astro.url.pathname.replace(/\/404\/$/,'/404.html'), Astro.site ?? Astro.url.origin);
-const nav = [['Подход','approach/'], ['События','events/'], ['Журнал','blog/']];
+const nav = [['Команда','team/'], ['События','events/'], ['Журнал','blog/']];
 const contactTarget = home ? '#visit' : local('#visit');
 ---
 <!doctype html>
@@ -30,7 +30,7 @@ const contactTarget = home ? '#visit' : local('#visit');
       <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную"><img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" /></a>
       <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
       <a class="header-contact" href={contactTarget}>Обсудить участок</a>
-      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
+      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
     </div>
   </header>
   <main id="main"><slot /></main>

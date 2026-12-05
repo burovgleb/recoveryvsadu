@@ -19,6 +19,11 @@
 | organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | founder-dasha.webp | 540 × 750 | Даша Бурова у теплицы. | [Портрет из раздела «Команда» на Tilda](https://static.tildacdn.com/tild3936-6237-4864-b432-356531323265/Rectangle.jpg) |
 | founder-pavel.webp | 327 × 497 | Павел Дерикошма в садовом кресле. | [Портрет из раздела «Команда» на Tilda](https://static.tildacdn.com/tild6662-6632-4235-a131-323339663765/CleanShot_2024-10-17.png) |
+| team-darya-kakovkina.webp | 480 × 576 | Дарья Каковкина, ландшафтный архитектор. | [Портрет из раздела «Команда»](https://static.tildacdn.com/tild3832-6531-4435-a639-633434386463/CleanShot_2024-10-24.png) |
+| team-anastasia-golitsyna.webp | 480 × 523 | Анастасия Голицына, менеджер клиентского сервиса. | [Портрет из раздела «Команда»](https://static.tildacdn.com/tild3930-3336-4761-a333-316636653439/IMG_9297.JPG) |
+| team-family-field.webp | 800 × 600 | Поле до появления семейного сада. | [Архив Даши](https://t.me/vsadupeople/274) |
+| team-family-garden.webp | 600 × 800 | Вид на купольный дом из сада, опубликованный в сентябре 2024 года. | [Даша о воде в саду](https://t.me/vsadupeople/203) |
+| team-clinic-roof.webp | 800 × 450 | Визуализация концепции озеленения кровли клиники «Скандинавия». | [Рассказ проектной команды](https://t.me/vsadupeople/213) |
 | founders-in-garden.mp4 / founders-in-garden-poster.webp | 720 × 1280 / 480 × 853 | Зарисовка Аси со съёмок в саду. Оригинальный звук, русские субтитры в `founders-in-garden.ru.vtt`. | [Публикация от 29 июня 2026 года](https://t.me/vsadupeople/525) |
 | dasha-garden.webp | 144 × 144 | Даша Бурова. Портрет для подписи к фотографии сада, фрагмент общего кадра организаторов. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | willow.mp4 | 576 × 1024 | 30 секунд. Сохранённая ива в саду Даши Буровой, сентябрь 2024 года. | [Ролик и рассказ семьи](https://t.me/vsadupeople/198) |

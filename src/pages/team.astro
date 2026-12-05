@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { local, media } from '../lib/paths';
+---
+<Base title="Команда" section="team/" image="organizers.webp" description="Как познакомились Даша Бурова и Павел Дерикошма, кто работает с владельцем участка и как команда RECOVERY* × VSADU создаёт сады.">
+  <section id="team" class="origin" aria-labelledby="team-title">
+    <div class="wrap opening">
+      <header>
+        <h1 id="team-title" class="kicker line light">Команда</h1>
+        <blockquote class="quote" cite="https://t.me/vsadupeople/159">«Нас познакомили грибы»</blockquote>
+        <p class="intro">Осенью 2022 года Павел Дерикошма записался на грибную прогулку Даши Буровой. Собирать грибы его научила бабушка, а теперь хотелось сходить в лес с экспертом. В тот день Павел рассказал, какую роль грибы играют в почве. Даше захотелось увидеть эти процессы в своём саду.</p>
+        <p class="intro">Через несколько дней Павел позвонил Даше и предложил создавать сады вместе. Так начался RECOVERY* × VSADU.</p>
+        <a href="https://t.me/vsadupeople/158" class="source">Павел о первой встрече</a>
+      </header>
+      <figure class="together">
+        <img src={media('organizers.webp')} width="1280" height="853" fetchpriority="high" alt="Павел Дерикошма и Даша Бурова у дома в саду RECOVERY*" />
+        <figcaption>Павел Дерикошма и Даша Бурова в саду RECOVERY*</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap people" aria-labelledby="founders-title">
+    <h2 id="founders-title">Основатели</h2>
+    <div class="profiles">
+      <article>
+        <header class="identity">
+          <img src={media('founder-dasha.webp')} width="540" height="750" loading="lazy" alt="Даша с растением у входа в теплицу" />
+          <div><h3>Даша Бурова</h3><p class="role">Идеолог RECOVERY* и хозяйка сада</p></div>
+        </header>
+        <p>Даша знает сад с той стороны, с которой его видит будущий хозяин. Когда-то она была уверена, что красивому саду обязательно нужен автополив. Дренаж на её участке быстро отводил дождевую воду, а за воду для полива приходил счёт. Когда посадки стали укрывать мульчей, влага дольше оставалась в земле. Именно об этом опыте Даша рассказывает гостям.</p>
+        <a class="source" href="https://t.me/vsadupeople/203">Рассказ Даши о воде в саду</a>
+      </article>
+      <article>
+        <header class="identity">
+          <img src={media('founder-pavel.webp')} width="327" height="497" loading="lazy" alt="Павел в садовом кресле" />
+          <div><h3>Павел Дерикошма</h3><p class="role">Эксперт по устойчивым экосистемам, руководитель проектов</p></div>
+        </header>
+        <p>Павел выращивает лесосад на необитаемом острове в Карелии. Знакомство с чужой землёй он часто начинает ещё дома. Для клиентов, которые хотели вырастить плодовый сад на сельскохозяйственном поле, он изучил карты, спутниковые снимки и данные о погоде. Даже рисунок вспашки дал ему подсказку о том, как использовали эту землю.</p>
+        <a class="source" href="https://t.me/vsadupeople/114">Как Павел читает участок по снимку</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="album" aria-labelledby="album-title">
+    <div class="wrap">
+      <div class="album-head"><h2 id="album-title">Сад из семейного архива</h2><p>На месте сегодняшнего сада было поле одуванчиков. Даша сохранила эти фотографии. Теперь она открывает калитку для целых групп. Однажды к приезду двух автобусов гостей в саду испекли 150 блинов и заварили чай с мятой. <a class="source" href="https://t.me/vsadupeople/552">Зачем Даша приглашает гостей</a></p></div>
+      <div class="album-media">
+        <figure><img src={media('team-family-field.webp')} width="800" height="600" loading="lazy" alt="Открытое поле, несколько деревьев и закатное небо" /><figcaption><a href="https://t.me/vsadupeople/274">Поле до появления сада</a></figcaption></figure>
+        <figure><img src={media('team-family-garden.webp')} width="600" height="800" loading="lazy" alt="Злаки вдоль дорожки к купольному дому на закате" /><figcaption>Сад RECOVERY*, сентябрь 2024 года</figcaption></figure>
+        <figure>
+          <video controls playsinline preload="none" width="720" height="1280" poster={media('founders-in-garden-poster.webp')} aria-label="Даша и Павел во время съёмки в саду RECOVERY*">
+            <source src={media('founders-in-garden.mp4')} type="video/mp4" />
+            <track kind="captions" srclang="ru" label="Русские (автоматические)" src={media('founders-in-garden.ru.vtt')} />
+            <a href={media('founders-in-garden.mp4')}>Открыть видео</a>
+          </video>
+          <figcaption>Даша и Павел за кадром. Сняла Ася.</figcaption>
+        </figure>
+      </div>
+      <a class="underlink" href={local('events/')}>Встречи в саду</a>
+    </div>
+  </section>
+
+  <section class="wrap colleagues" aria-labelledby="colleagues-title">
+    <h2 id="colleagues-title">Архитектура и работа с клиентами</h2>
+    <div class="profiles">
+      <article>
+        <header class="identity">
+          <img src={media('team-anastasia-golitsyna.webp')} width="480" height="523" loading="lazy" alt="Анастасия Голицына" />
+          <div><h3>Анастасия Голицына</h3><p class="role">Менеджер клиентского сервиса</p></div>
+        </header>
+        <p>Когда вы оставляете заявку на анализ территории, менеджер связывается с вами и согласует выезд. На встречах в саду у клиентского сервиса своя задача — помочь гостям сориентироваться и подготовиться к дню на участке.</p>
+        <a class="source" href={local('#visit')}>Договориться о выезде</a>
+      </article>
+      <article>
+        <header class="identity">
+          <img src={media('team-darya-kakovkina.webp')} width="480" height="576" loading="lazy" alt="Дарья Каковкина" />
+          <div><h3>Дарья Каковкина</h3><p class="role">Ландшафтный архитектор</p></div>
+        </header>
+        <p>Дарья продумывает пространство сада. В проекте для клиники «Скандинавия» она разработала концепцию нижнего яруса — территории рядом со зданием. Своё утро Дарья любит начинать на природе, на прогулке с собакой.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="practice" aria-labelledby="project-title">
+    <div class="wrap project-grid">
+      <figure><img src={media('team-clinic-roof.webp')} width="800" height="450" loading="lazy" alt="Визуализация крыши клиники с дорожками, посадками и местами отдыха" /><figcaption>«Скандинавия». Визуализация концепции, 2024 год.</figcaption></figure>
+      <div><h2 id="project-title">Как спроектировать сад на крыше клиники</h2>
+        <p>Изначально здание клиники проектировали без сада на кровле. Посадить наверху крупные деревья было технически невозможно. Приглашённый архитектор Никита Капитуров искал форму конструкции, которая могла бы передать их силуэт. Павел подбирал озеленение для петербургского климата и условий крыши, а Дарья Каковкина проектировала нижний ярус.</p>
+        <a class="source" href="https://t.me/vsadupeople/213">Команда о работе над концепцией</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .origin { background: #2c5845; color: #f5f3f0 }
+  .opening, .album-head, .project-grid, .profiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(2rem,5vw,6rem) }
+  .opening { padding-block: clamp(2.5rem,5vw,5.5rem); grid-template-columns: .94fr 1.06fr; align-items: center }
+  h1.kicker { letter-spacing: .15em }
+  .quote, h2, h3 { font-weight: 300; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance }
+  .quote { margin: .22em 0 .35em; font-size: clamp(3rem,5vw,6rem) }
+  .intro, .profiles article > p, .album-head p, .project-grid p { max-width: 56ch; font-size: clamp(1.07rem,1.32vw,1.32rem); line-height: 1.47 }
+  .intro + .intro { margin-top: .65em }
+  .source { display: inline-block; margin-top: .7rem; text-decoration: underline; text-underline-offset: .2em }
+  figure img, .album-media video { display: block; width: 100%; height: auto }
+  figcaption { margin-top: .55rem; font-size: .94rem; line-height: 1.35 }
+  .together figcaption { color: #e1e8dd }
+  h2, h3 { color: #2c5845 } h2 { font-size: clamp(2.5rem,4.5vw,4.8rem) } h3 { font-size: clamp(1.75rem,2.9vw,3.2rem) }
+  .people, .album, .colleagues, .practice { padding-block: clamp(3rem,5vw,5.5rem) }
+  .profiles { margin-top: clamp(1.6rem,3vw,3rem) }
+  .profiles article { border-top: 1px solid #a1b19c; padding-top: 1.35rem }
+  .identity { display: grid; grid-template-columns: minmax(0,32%) 1fr; gap: clamp(1rem,2.2vw,2rem); align-items: center; margin-bottom: 1rem }
+  .identity img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35% }
+  .role { margin-top: .5rem; line-height: 1.35; color: #405e4a }
+  .album { background: #e8ede4 }
+  .album-head .source { display: block; width: fit-content; font-size: 1rem }
+  .album-media { display: grid; grid-template-columns: 1.28fr 1fr auto; gap: clamp(.75rem,2vw,2rem); margin-block: 2rem 1.2rem }
+  .album-media img, .album-media video { height: clamp(15rem,28vw,25rem); object-fit: cover }
+  .album-media video { width: auto; aspect-ratio: 9/16; max-width: 100%; background: #2c5845 }
+  figcaption a { text-decoration: underline; text-underline-offset: .18em }
+  .practice { background: #f1f0e9 }
+  .project-grid { align-items: center } .project-grid h2 { margin-bottom: .35em }
+  @media (max-width: 760px) {
+    .opening, .album-head, .project-grid, .profiles { grid-template-columns: 1fr; gap: 1.55rem }
+    .identity { grid-template-columns: minmax(0, 30%) 1fr }
+    .album-media { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 1.6rem }
+    .album-media img { height: auto; aspect-ratio: 3/4 }
+    .album-media figure:last-child { grid-column: 1/-1 }
+    .album-media video { height: min(52svh,24rem); width: auto }
+  }
+</style>

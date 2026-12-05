@@ -1,20 +1,27 @@
 ---
-import Base from '../layouts/Base.astro';
-import Founders from '../components/Founders.astro';
-import {local,media} from '../lib/site';
+import { local } from '../lib/paths';
+const team = local('team/');
+const journey = local('#journey');
 ---
-<Base title="Наш подход к экосаду" section="approach/" description="Как команда RECOVERY* × VSADU изучает участок, проектирует экосад и сопровождает его развитие." image="garden-evening.webp">
-  <section class="wrap page-intro"><a class="crumb" href={local()}>Главная</a><p class="kicker line">Наш подход</p><h1>Сад начинается<br/><em>с наблюдения</em></h1><p class="lede">У каждого участка уже есть своя история. Чтобы спроектировать сад, мы изучаем почву, воду, рельеф и то, как люди проживают здесь свой день.</p></section>
-  <figure class="wrap panorama"><img src={media('garden-evening.webp')} width="1440" height="960" alt="Злаковый сад семьи Буровых вечером"/><figcaption>Сад RECOVERY*, Ленинградская область</figcaption></figure>
-  <section class="wrap editorial-section process" id="way"><div><p class="kicker line">Работа с участком</p><h2>От первого выезда<br/>до ухода за садом</h2></div><dl>
-    <dt>Знакомство с территорией</dt><dd>Приезжаем на участок, смотрим, что уже растёт и куда уходит вода. Обсуждаем, кому предстоит пользоваться садом и сколько времени есть на уход.</dd>
-    <dt>Проектирование</dt><dd>Связываем посадки, дорожки и места отдыха с устройством участка. Работаем с частными садами и лесосадами, зелёными крышами и общественными пространствами.</dd>
-    <dt>Сопровождение</dt><dd>Наблюдаем за изменениями и уточняем уход по сезону. О том, что происходит с почвой и растениями, рассказываем на встречах в саду.</dd>
-  </dl></section>
-  <Founders />
-  <section class="wrap editorial-section process" id="projects"><div><p class="kicker line">Из практики</p><h2>Три разных масштаба</h2></div><dl>
-    <dt>Сад RECOVERY*</dt><dd>План развития и сопровождение семейного сада в Ленинградской области. Здесь команда проводит экскурсии и показывает сезонную работу с почвой.</dd>
-    <dt>Частный сад на Камчатке</dt><dd>Работа с территорией частного сада в условиях Камчатки.</dd>
-    <dt>Крыша медицинского центра «Скандинавия»</dt><dd>Концепция озеленения крыши медицинского центра.</dd>
-  </dl></section>
-</Base>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Команда RECOVERY* × VSADU</title>
+    <link rel="canonical" href={new URL(team, Astro.site)} />
+    <script define:vars={{ team, journey }}>
+      const destination = location.hash === '#way' ? journey : team + (location.hash === '#projects' ? '#projects' : '');
+      location.replace(destination);
+    </script>
+  </head>
+  <body>
+    <nav aria-label="Новые адреса разделов">
+      <ul>
+        <li><a id="team" href={team}>Команда RECOVERY* × VSADU</a></li>
+        <li><a id="way" href={journey}>От анализа территории до реализации сада</a></li>
+        <li><a id="projects" href={team + '#projects'}>Команда в проектах</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

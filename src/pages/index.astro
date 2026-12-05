@@ -25,7 +25,7 @@ const events = await entries('events');
       <div><p class="kicker line">События</p><h2 id="meet-title">Встретиться в саду</h2></div>
       <div class="meet-hosts">
         <p>В волонтёрские дни Даша Бурова открывает семейный сад для гостей. Вместе с Павлом Дерикошмой здесь готовят компост и смотрят, как меняется почва под посадками.</p>
-        <a class="underlink" href={local('approach/#team')}>Познакомиться с основателями</a>
+        <a class="underlink" href={local('team/')}>Познакомиться с основателями</a>
       </div>
       <figure class="guest">
         <img src={media('april-guest-elena.webp')} width="458" height="702" loading="lazy" alt="Елена Попова у валуна в саду RECOVERY*" />
@@ -44,7 +44,7 @@ const events = await entries('events');
   <script>
     import {local} from '../lib/paths';
     const jump = () => {
-      const targets: Record<string,string> = {'#policy':local('policy/'),'#order':'#visit','#example':'#journey','#team':local('approach/#team'),'#way':local('approach/#way'),'#vectors':local('approach/#way'),'#ecosystem':local('approach/'),'#regards':local('approach/#projects')};
+      const targets: Record<string,string> = {'#policy':local('policy/'),'#order':'#visit','#example':'#journey','#team':local('team/'),'#way':'#journey','#vectors':'#journey','#ecosystem':'#manifest','#regards':local('team/#projects')};
       const path = targets[location.hash];
       if(path) location.replace(path);
     };
