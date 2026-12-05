@@ -17,6 +17,9 @@
 | practice.webp | 1320 × 880 | Два участника весеннего практикума раскладывают мульчу на почве. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-work-BQctD1Uj.jpg) |
 | community.webp | 1320 × 880 | Участники весеннего практикума в саду, между хвойными деревьями. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-group-Cw6qXxjD.jpg) |
 | organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
+| founder-dasha.webp | 540 × 750 | Даша Бурова у теплицы. | [Портрет из раздела «Команда» на Tilda](https://static.tildacdn.com/tild3936-6237-4864-b432-356531323265/Rectangle.jpg) |
+| founder-pavel.webp | 327 × 497 | Павел Дерикошма в садовом кресле. | [Портрет из раздела «Команда» на Tilda](https://static.tildacdn.com/tild6662-6632-4235-a131-323339663765/CleanShot_2024-10-17.png) |
+| founders-in-garden.mp4 / founders-in-garden-poster.webp | 720 × 1280 / 480 × 853 | Зарисовка Аси со съёмок в саду. Оригинальный звук, русские субтитры в `founders-in-garden.ru.vtt`. | [Публикация от 29 июня 2026 года](https://t.me/vsadupeople/525) |
 | dasha-garden.webp | 144 × 144 | Даша Бурова. Портрет для подписи к фотографии сада, фрагмент общего кадра организаторов. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | willow.mp4 | 576 × 1024 | 30 секунд. Сохранённая ива в саду Даши Буровой, сентябрь 2024 года. | [Ролик и рассказ семьи](https://t.me/vsadupeople/198) |
 | willow-poster.webp | 720 × 1280 | Кадр ролика, который виден перед воспроизведением. | [Оригинал](https://t.me/vsadupeople/198) |

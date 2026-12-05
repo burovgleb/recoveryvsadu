@@ -1,0 +1,70 @@
+---
+import { local, media } from '../lib/paths';
+---
+
+<section id="team" class="team" aria-labelledby="team-title" tabindex="-1">
+  <div class="wrap editorial-section">
+    <div class="team-intro">
+      <header>
+        <h2 id="team-title">Команда</h2>
+        <p>Семейный сад Даши Буровой уже получал награды за ландшафтный дизайн. Его хозяйку занимал вопрос, как вернуть земле плодородие и помочь саду развиваться дальше. Поиск ответа привёл Дашу к сотрудничеству с Павлом Дерикошмой. Так появился RECOVERY* × VSADU.</p>
+      </header>
+      <figure class="film">
+        <video controls playsinline preload="none" width="720" height="1280" poster={media('founders-in-garden-poster.webp')} aria-label="Даша и Павел во время съёмки в саду RECOVERY*">
+          <source src={media('founders-in-garden.mp4')} type="video/mp4" />
+          <track kind="captions" srclang="ru" label="Русские (автоматические)" src={media('founders-in-garden.ru.vtt')} />
+          <a href={media('founders-in-garden.mp4')}>Открыть видео</a>
+        </video>
+        <figcaption>За кадром в саду RECOVERY*. Сняла Ася.</figcaption>
+      </figure>
+    </div>
+    <div class="profiles">
+      <section aria-labelledby="dasha-name">
+        <div class="identity">
+          <img src={media('founder-dasha.webp')} width="540" height="750" loading="lazy" alt="Даша с растением у входа в теплицу" />
+          <div>
+            <h3 id="dasha-name">Даша Бурова</h3>
+            <p class="role">Соосновательница, идеолог RECOVERY* и хозяйка сада</p>
+          </div>
+        </div>
+        <p class="bio">Даша открывает семейный сад для экскурсий и волонтёрских дней. Она приглашает гостей работать вместе и рассказывает, как сад менялся с годами. Даже слизней, которых встречает у себя в саду, Даша называет домашними животными.</p>
+        <a class="underlink" href={local('events/')}>Встречи в саду</a>
+      </section>
+      <section aria-labelledby="pavel-name">
+        <div class="identity">
+          <img src={media('founder-pavel.webp')} width="327" height="497" loading="lazy" alt="Павел в садовом кресле" />
+          <div>
+            <h3 id="pavel-name">Павел Дерикошма</h3>
+            <p class="role">Сооснователь, эксперт по устойчивым экосистемам и руководитель проектов</p>
+          </div>
+        </div>
+        <p class="bio">Павел выезжает на анализ территории и сам участвует в посадках. На необитаемом острове в Карелии он выращивает лесосад. В саду RECOVERY* Павел ведёт практические встречи. Вместе с ним участники готовят компост и разбираются, как он меняет почву под посадками.</p>
+        <a class="underlink" href={local('blog/three-principles/')}>Три принципа живого сада</a>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team { background: #e8ede4; color: #26372d }
+  .team-intro, .profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter) }
+  h2, h3 { color: #2c5845; font-weight: 300; letter-spacing: -.03em }
+  .team-intro { align-items: center }
+  .team-intro h2 { margin-bottom: .3em }
+  .film { width: min(100%, 34svh, 17rem); justify-self: center }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #2c5845 }
+  .team-intro p, .bio { max-width: 50ch; font-size: clamp(1.1rem, 1.4vw, 1.32rem); line-height: 1.48 }
+  .profiles { margin-top: clamp(2.1rem, 4vw, 4rem) }
+  .profiles section { border-top: 1px solid #94aa94; padding-top: 1.35rem }
+  .identity { display: grid; grid-template-columns: minmax(0, 36%) 1fr; gap: clamp(1rem, 2.4vw, 2.5rem); align-items: center }
+  .identity img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 35% }
+  h3 { font-size: clamp(1.75rem, 3vw, 3.35rem); line-height: 1.05 }
+  .role { margin-top: .6rem; line-height: 1.35; color: #405e4a }
+  .bio { margin-block: 1.15rem .7rem }
+  @media (max-width: 760px) {
+    .team-intro, .profiles { grid-template-columns: 1fr }
+    .team-intro { gap: 1rem }
+    .identity { grid-template-columns: minmax(0, 30%) 1fr }
+    .film { width: min(100%, 40svh, 16rem); justify-self: start }
+  }
+</style>

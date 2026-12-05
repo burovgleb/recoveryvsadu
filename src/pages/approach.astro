@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Founders from '../components/Founders.astro';
 import {local,media} from '../lib/site';
 ---
 <Base title="Наш подход к экосаду" section="approach/" description="Как команда RECOVERY* × VSADU изучает участок, проектирует экосад и сопровождает его развитие." image="garden-evening.webp">
@@ -10,7 +11,7 @@ import {local,media} from '../lib/site';
     <dt>Проектирование</dt><dd>Связываем посадки, дорожки и места отдыха с устройством участка. Работаем с частными садами и лесосадами, зелёными крышами и общественными пространствами.</dd>
     <dt>Сопровождение</dt><dd>Наблюдаем за изменениями и уточняем уход по сезону. О том, что происходит с почвой и растениями, рассказываем на встречах в саду.</dd>
   </dl></section>
-  <section class="journal-band" id="team"><div class="wrap editorial-section approach-intro"><div class="intro-copy"><p class="kicker line">Основатели</p><h2>Люди в саду</h2><h3>Даша Бурова</h3><p>Соосновательница RECOVERY* × VSADU, идеолог проекта RECOVERY* и хозяйка одноимённого сада в Ленинградской области.</p><h3>Павел Дерикошма</h3><p>Сооснователь, эксперт по устойчивым экосистемам. Курирует в саду RECOVERY* программу восстановительного землепользования.</p><a class="underlink" href={local('events/')}>Встречи с командой</a></div><figure class="intro-photo"><img loading="lazy" src={media('organizers.webp')} width="1280" height="853" alt="Даша Бурова и Павел Дерикошма в саду RECOVERY*"/></figure></div></section>
+  <Founders />
   <section class="wrap editorial-section process" id="projects"><div><p class="kicker line">Из практики</p><h2>Три разных масштаба</h2></div><dl>
     <dt>Сад RECOVERY*</dt><dd>План развития и сопровождение семейного сада в Ленинградской области. Здесь команда проводит экскурсии и показывает сезонную работу с почвой.</dd>
     <dt>Частный сад на Камчатке</dt><dd>Работа с территорией частного сада в условиях Камчатки.</dd>
