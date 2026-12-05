@@ -1,0 +1,16 @@
+---
+import { local } from '../lib/paths';
+interface Props { slug: string }
+const url = local('blog/' + Astro.props.slug + '/');
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Статья переехала — RECOVERY* × VSADU</title>
+    <link rel="canonical" href={new URL(url, Astro.site)} />
+    <script define:vars={{url}}>location.replace(url + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content={'0;url='+url} /></noscript>
+  </head>
+  <body><p><a href={url}>Читать статью в журнале</a></p></body>
+</html>

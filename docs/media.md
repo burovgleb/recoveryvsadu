@@ -13,14 +13,39 @@
 | community.webp | 1320 × 880 | Участники весеннего практикума в саду, между хвойными деревьями. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/how-it-was-group-Cw6qXxjD.jpg) |
 | organizers.webp | 1280 × 853 | Два организатора у входа в дом в осеннем саду. | [Оригинал](https://demoday.recoveryvsadu.ru/assets/organizers-autumn-clYDGEHV.jpg) |
 | soil.webp | 640 × 960 | Руки в садовых перчатках ухаживают за землёй вокруг растения. | [Оригинал](https://demoday.recoveryvsadu.ru/media/how-it-was/photos/199A1839_resized.jpg) |
+| founder-dasha.webp | 540 × 750 | Даша Бурова у теплицы. | [Портрет из раздела «Команда» на Tilda](https://static.tildacdn.com/tild3936-6237-4864-b432-356531323265/Rectangle.jpg) |
 | brand.svg | 1273 × 79 | Основная надпись тёмно-зелёным и шалфейным. | [Оригинал](https://static.tildacdn.com/tild6130-3561-4038-b032-306166323538/Group.svg) |
 | brand-light.svg | 933 × 58 | Светлый вариант надписи для тёмного фона. | [Оригинал](https://static.tildacdn.com/tild3363-3436-4435-a435-393964366466/logo-1.svg) |
 | favicon.png | 104 × 104 | Росток на прозрачном фоне, иконка действующего сайта. | [Оригинал](https://static.tildacdn.com/tild3531-3635-4165-b232-333137363530/Vector.png) |
+
+## Архив журнала
+
+Изображения перенесены из соответствующих блоков исходных статей на Tilda.
+
+| Файл | Размер, px | Сюжет | Оригинал |
+| --- | --- | --- | --- |
+| principles-cover.webp | 1596 × 1064 | Осенние посадки у террасы и дорожка из каменных плит | [Tilda](https://static.tildacdn.com/tild3737-3430-4531-a339-393437316262/199A3825.jpg) |
+| principles-layers.webp | 1280 × 853 | Вид с террасы на деревья и нижний ярус сада | [Tilda](https://static.tildacdn.com/tild6166-3435-4136-b538-653431623934/199A3480.jpg) |
+| principles-watering.webp | 700 × 1050 | Лейка у края деревянной грядки | [Tilda](https://static.tildacdn.com/tild6430-6638-4934-a434-623335333331/199A3653.jpg) |
+| principles-mulch.webp | 700 × 1050 | Работа с мульчей под посадками | [Tilda](https://static.tildacdn.com/tild3663-3665-4639-b439-343664393264/199A4030.jpg) |
+| principles-community.webp | 1236 × 808 | Гости сада у террасы | [Tilda](https://static.tildacdn.com/tild3533-6262-4562-b633-333333353637/CleanShot_2025-11-19.jpg) |
+| principles-author.webp | 282 × 300 | Паша VSADU Дерикошма, сооснователь RECOVERY* x VSADU | [Tilda](https://static.tildacdn.com/tild3562-3662-4636-b363-393231656661/CleanShot_2025-11-19.jpg) |
+| ecogarden-cover.webp | 883 × 663 | Купольный дом и сад на закате | [Tilda](https://static.tildacdn.com/tild6336-6464-4236-a264-633034383436/noroot.png) |
+| ecogarden-history.webp | 1220 × 720 | Регулярный сад с геометрическим рисунком аллей | [Tilda](https://static.tildacdn.com/tild6539-6666-4435-a561-643132646265/photo_2025-09-03_17-.jpg) |
+| ecogarden-holzer.webp | 785 × 900 | Зепп Хольцер в саду | [Tilda](https://static.tildacdn.com/tild6637-3762-4366-b434-303638326665/photo_2025-09-03_17-.jpg) |
+| ecogarden-garden.webp | 1280 × 853 | Осенняя дорожка среди злаков в саду RECOVERY* | [Tilda](https://static.tildacdn.com/tild3039-6137-4437-a363-393833326432/IMG_2960.JPG) |
+| ecogarden-berries.webp | 700 × 1050 | Ягоды голубики на ветке | [Tilda](https://static.tildacdn.com/tild3163-6365-4638-a633-333637386235/IMG_2953.JPG) |
+| ecogarden-life.webp | 1280 × 853 | Вечерний вид на купольный дом из сада | [Tilda](https://static.tildacdn.com/tild3264-6630-4536-b664-323237623233/photo_2025-09-03_17-.jpg) |
+
+## Волонтёрство 21 века
+
+Ролик первого весеннего дня опубликован из предоставленного командой файла `Edit_2.mp4`. В медиатеке — `volunteer-day-april.mp4` (1280 × 720), кадр для постера и русские субтитры. Портреты `volunteer-voice-1.webp` … `volunteer-voice-5.webp` взяты из [апрельских карточек участников](https://t.me/vsadupeople/466). Каждая цитата в статье ведёт к соответствующей карточке.
 
 ## Шрифт
 
 На основном сайте и в оформлении Demo Day используется Circe. Здесь сохранены версии шрифта, которые уже обслуживает домен проекта.
 
+- Насыщенность 300 — circe-300.woff2. [Шрифт в исходниках Demo Day](https://github.com/burovgleb/connect-grow-garden/blob/0f3104dd50616c6bcf42008a7cdf5fc92987aa38/src/assets/fonts/circe-300.woff2)
 - Насыщенность 400 — circe-400.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-400-D5EQ-2lC.woff2)
 - Насыщенность 600 — circe-600.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-600-BVrA4Bzg.woff2)
 - Насыщенность 800 — circe-800.woff2. [Оригинал](https://demoday.recoveryvsadu.ru/assets/circe-800-VD2IcWid.woff2)

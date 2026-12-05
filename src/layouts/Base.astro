@@ -19,10 +19,10 @@ const nav = [['Подход','approach/'], ['События','events/'], ['Жу�
   <meta property="og:url" content={canonical} /><meta property="og:site_name" content={brand} /><meta property="og:locale" content="ru_RU" />
   <meta property="og:image" content={new URL(media(image),canonical).href} /><meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href={media('circe-400.woff2')} as="font" type="font/woff2" crossorigin />
-  <style is:inline set:html={([400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
+  <style is:inline set:html={([300,400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
   <slot name="head" />
 </head>
-<body>
+<body class:list={[{'journal-page': section === 'blog/'}]}>
   <a class="skip" href="#main">К содержанию</a>
   <header class="mast">
     <div class="wrap mast-inner">

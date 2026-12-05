@@ -6,7 +6,7 @@ import {entries, media, local} from '../lib/site';
 const posts = (await entries('blog')).slice(0,3);
 const events = await entries('events');
 ---
-<Base title="Живые сады и устойчивые экосистемы" description="RECOVERY* × VSADU создаёт и развивает экосады. Познакомьтесь с подходом команды, приходите на встречи в саду и читайте полевой журнал.">
+<Base title="Живые сады и устойчивые экосистемы" description="RECOVERY* × VSADU создаёт и развивает экосады. Познакомьтесь с подходом команды, приходите на встречи в саду и читайте журнал.">
   <section class="hero" aria-labelledby="home-title">
     <picture><source media="(max-width: 640px)" srcset={media('hero-mobile.webp')} /><img class="hero-img" src={media('hero.webp')} alt="Деревянная дорожка среди золотистых трав ведёт к купольному дому в саду RECOVERY*" width="2200" height="1650" fetchpriority="high"/></picture>
     <div class="hero-shade"></div>
@@ -25,7 +25,7 @@ const events = await entries('events');
     <figure class="intro-photo"><img loading="lazy" src={media('greenhouse.webp')} alt="Оранжерея за цветущими многолетниками в саду RECOVERY*" width="929" height="1000"/><figcaption>Оранжерея в саду RECOVERY*</figcaption></figure>
   </section>
   <section class="journal-band"><div class="wrap editorial-section">
-    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2>Полевой журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
+    <div class="section-top"><div><p class="kicker line">Заметки о земле</p><h2>Журнал</h2></div><a class="underlink" href={local('blog/')}>Весь журнал</a></div>
     <div class="cards">{posts.map(item=><Card item={item}/>)}</div>
   </div></section>
   <script>
