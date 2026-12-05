@@ -1,11 +1,12 @@
 ---
 import { media } from '../lib/paths';
+const gardenPhoto = media('recovery-garden-path.webp');
 ---
 
 <section class="cover" aria-labelledby="cover-title">
   <picture class="garden-photo">
     <source media="(max-width: 680px)" srcset={media('recovery-garden-path-mobile.webp')} />
-    <img src={media('recovery-garden-path.webp')} width="1920" height="1282" fetchpriority="high"
+    <img src={gardenPhoto} width="1920" height="1282" fetchpriority="high"
       alt="Дорожка в саду RECOVERY* поднимается между злаками рядом с теплицей" />
   </picture>
   <div class="wrap cover-inner">
@@ -14,6 +15,7 @@ import { media } from '../lib/paths';
       <h1 id="cover-title" class="display-title">Сад начинается<br /> с вашей земли</h1>
     </div>
     <div class="plaque">
+      <span class="glass-edge" aria-hidden="true" style={{'--garden-photo': `url("${gardenPhoto}")`}}></span>
       <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
       <a class="button visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
     </div>
@@ -24,18 +26,42 @@ import { media } from '../lib/paths';
   </div>
 </section>
 
+<script>
+  const plaque = document.querySelector<HTMLElement>('.cover .plaque');
+  const cover = plaque?.closest<HTMLElement>('.cover');
+  const edge = plaque?.querySelector<HTMLElement>('.glass-edge');
+  if (cover && plaque && edge) {
+    // Sample the hero around the centre of the plaque, including when the grid changes columns.
+    const zoom = 1.045;
+    const updateEdge = () => {
+      if (!edge.clientWidth) return;
+      const left = (plaque.offsetLeft + plaque.clientLeft) * zoom + edge.clientWidth * (zoom - 1) / 2;
+      const top = (plaque.offsetTop + plaque.clientTop) * zoom + edge.clientHeight * (zoom - 1) / 2;
+      edge.style.setProperty('--scene-x', `${-left}px`);
+      edge.style.setProperty('--scene-y', `${-top}px`);
+      edge.style.setProperty('--scene-width', `${cover.clientWidth * zoom}px`);
+      edge.style.setProperty('--scene-height', `${cover.clientHeight * zoom}px`);
+    };
+    const observer = new ResizeObserver(updateEdge);
+    observer.observe(cover);
+    observer.observe(edge);
+  }
+</script>
+
 <style>
   .cover {
+    --garden-focus: center 54%;
+    --garden-shade: linear-gradient(180deg, rgb(10 26 19 / 68%), transparent 22%),
+      linear-gradient(0deg, rgb(8 24 15 / 56%), transparent 51%),
+      linear-gradient(90deg, rgb(10 31 19 / 42%), transparent 62%);
     position: relative; isolation: isolate; display: grid; align-items: end;
     min-height: clamp(40rem, 92svh, 70rem); background: #2c5845; color: #fffdf4;
   }
   .garden-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden }
-  .garden-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 54% }
+  .garden-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--garden-focus) }
   .garden-photo::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgb(10 26 19 / 68%), transparent 22%),
-      linear-gradient(0deg, rgb(8 24 15 / 56%), transparent 51%),
-      linear-gradient(90deg, rgb(10 31 19 / 42%), transparent 62%);
+    background: var(--garden-shade);
   }
   .cover-inner {
     display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end;
@@ -43,21 +69,39 @@ import { media } from '../lib/paths';
     padding-block: calc(var(--mast-height) + 4rem) clamp(2rem, 4.8vw, 5rem);
   }
   .headline { grid-column: 1/-1 }
-  .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: clamp(.72rem,.85vw,.88rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase }
+  .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: clamp(.72rem,.85vw,.88rem); font-weight: 400; letter-spacing: .14em; text-transform: uppercase }
   .eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: #d2e1b6 }
   h1 { margin: .2em 0 0; text-shadow: 0 2px 20px rgb(14 28 18 / 18%) }
   .plaque {
-    justify-self: start; max-width: 39rem; padding: clamp(1.1rem, 1.7vw, 1.7rem) clamp(1.3rem, 2vw, 2rem);
-    color: #172e22; background: #eeeee4; border: 1px solid rgb(255 255 255 / 48%); border-radius: 4px;
+    position: relative; justify-self: start; max-width: 39rem; padding: clamp(1.1rem, 1.7vw, 1.7rem) clamp(1.3rem, 2vw, 2rem);
+    color: #172e22; background: #eeeee4; border: 1px solid rgb(13 32 22 / 66%); border-radius: 10px;
   }
+  .glass-edge { display: none }
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     @media (min-width: 761px) {
       .plaque {
         --action-bg: #f4f3e9; --action-text: #1b3829; --action-hover: #dee9ce;
-        color: #fffdf3; border-color: rgb(246 244 222 / 42%);
-        background: linear-gradient(120deg, rgb(34 54 39 / 65%), rgb(19 34 25 / 48%));
-        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 .5rem 2.5rem rgb(10 26 19 / 9%);
+        color: #fffdf3; background: linear-gradient(120deg, rgb(28 47 34 / 47%), rgb(17 32 22 / 33%));
+        -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 .5rem 2rem rgb(10 26 19 / 11%);
+      }
+      @supports (mask-composite: exclude) {
+        .glass-edge {
+          display: block; pointer-events: none; position: absolute; inset: 0; padding: 5px; border-radius: inherit;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+          overflow: hidden; opacity: .74;
+        }
+        .glass-edge::before {
+          content: ''; position: absolute; left: var(--scene-x); top: var(--scene-y);
+          width: var(--scene-width, 0); height: var(--scene-height, 0);
+          background-image: var(--garden-shade), var(--garden-photo);
+          background-size: cover; background-position: var(--garden-focus);
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        .plaque { background: #263c2d; -webkit-backdrop-filter: none; backdrop-filter: none }
+        .glass-edge { display: none }
       }
     }
   }
@@ -67,7 +111,7 @@ import { media } from '../lib/paths';
   .credit { display: inline-flex; align-items: center; gap: .65rem; justify-self: end; text-shadow: 0 1px 5px #142419 }
   .credit img { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 60%) }
   .credit strong, .credit small { display: block }
-  .credit strong { font-size: 1rem; font-weight: 600 }
+  .credit strong { font-size: 1rem }
   .credit small { font-size: .87rem }
   @media (min-width: 761px) {
     :global(html[data-cover="spread"]) .cover-inner { grid-template-columns: minmax(0, 1.2fr) minmax(min(52%, 21rem), 1fr) }
