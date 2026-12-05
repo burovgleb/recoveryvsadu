@@ -11,7 +11,7 @@ const { events } = Astro.props;
   <div class="voices">
     {eventReviews.map(review => {
       const event = events.find(item => item.id === review.event);
-      return <figure class:list={['voice', { portrait: review.portrait }]}>
+      return <figure data-reveal class:list={['voice', { portrait: review.portrait }]}>
         {review.portrait && <img src={media(review.portrait)} width="458" height="702" loading="lazy" alt="Елена Попова у валуна в саду RECOVERY*" />}
         <blockquote cite={review.source}>«{review.quote}».</blockquote>
         <figcaption>

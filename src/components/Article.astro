@@ -23,7 +23,7 @@ const reading = Math.max(1, Math.ceil((item.body ?? '').split(/\s+/).length / 18
       <div class="byline"><time datetime={date}>{dateLabel(date)}{event?.data.endDate && ' — ' + dateLabel(event.data.endDate)}</time>{blog && <span>{reading} мин чтения</span>}</div>
       <p class="credit">{blog?.data.author ?? event?.data.location ?? brand}</p>
       {event && <span class="event-state" data-until={event.data.endDate || date}>{expired(event) ? 'Событие прошло' : 'В календаре'}</span>}
-    </div><img class="feature-photo" src={media(cover)} width="900" height="700" alt={coverAlt} fetchpriority="high"/></div>
+    </div><img data-reveal="image" class="feature-photo" src={media(cover)} width="900" height="700" alt={coverAlt} fetchpriority="high"/></div>
   </div>
   <div class="wrap reading-layout">
     <aside class="sidebar">{toc.length>0 && <nav aria-label="Оглавление"><p class="kicker">Содержание</p><ul>{toc.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}</aside>

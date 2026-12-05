@@ -8,102 +8,94 @@ import { media } from '../lib/paths';
     <img src={media('recovery-garden-path.webp')} width="1920" height="1282" fetchpriority="high"
       alt="Дорожка в саду RECOVERY* поднимается между злаками рядом с теплицей" />
   </picture>
-  <div class="copy">
-    <p class="eyebrow">Создаем устойчивые экосистемы</p>
-    <h1 id="cover-title">Сад начинается<br /> с вашей земли</h1>
-    <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
-    <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="credit">
-    <img width="48" height="48" src={media('dasha-garden.webp')} alt="" />
-    <span><strong>Сад RECOVERY*</strong><small>Даша Бурова, хозяйка сада</small></span>
+  <div class="wrap cover-inner">
+    <div class="headline">
+      <p class="eyebrow">Создаем устойчивые экосистемы</p>
+      <h1 id="cover-title">Сад начинается<br /> с вашей земли</h1>
+    </div>
+    <div class="plaque">
+      <p class="lead">Проектируем частные сады, где опавшая листва питает почву, а в кронах деревьев находят укрытие птицы. Ещё до строительства дома изучаем ваш участок, чтобы понять, что стоит сохранить.</p>
+      <a class="visit" href="#visit">Заказать анализ территории <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="credit">
+      <img width="48" height="48" src={media('dasha-garden.webp')} alt="" />
+      <span><strong>Сад RECOVERY*</strong><small>Даша Бурова, хозяйка сада</small></span>
+    </div>
   </div>
 </section>
 
 <style>
   .cover {
-    --forest: #2c5845;
-    --cream: #f5f3f0;
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    align-items: end;
-    min-height: clamp(540px, 76svh, 850px);
-    margin-inline: clamp(10px, 1.3vw, 24px);
-    background: var(--forest);
-    color: #1f1f1f;
+    position: relative; isolation: isolate; display: grid; align-items: end;
+    min-height: clamp(40rem, 92svh, 70rem); background: #2c5845; color: #fffdf4;
   }
-  .garden-photo { position: absolute; inset: 0; z-index: -1 }
+  .garden-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden }
   .garden-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 54% }
-  .copy {
-    width: fit-content;
-    max-width: min(54%, 44rem);
-    margin: clamp(24px, 3.6vw, 64px);
-    padding: clamp(28px, 3vw, 55px);
-    background: rgb(245 243 240 / 95%);
-    backdrop-filter: blur(12px);
+  .garden-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(10 26 19 / 68%), transparent 22%),
+      linear-gradient(0deg, rgb(8 24 15 / 56%), transparent 51%),
+      linear-gradient(90deg, rgb(10 31 19 / 42%), transparent 62%);
   }
-  .eyebrow {
-    display: flex; align-items: center; gap: .8rem;
-    color: var(--forest); font-size: .75rem; font-weight: 600;
-    letter-spacing: .16em; text-transform: uppercase;
+  .cover-inner {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end;
+    gap: clamp(1.15rem, 2.2vw, 2rem) var(--gutter);
+    padding-block: calc(var(--mast-height) + 4rem) clamp(2rem, 4.8vw, 5rem);
   }
-  .eyebrow::before { content: ''; width: 2rem; height: 1px; background: #729466 }
-  h1 {
-    color: var(--forest);
-    margin-block: .28em .24em;
-    font: 300 clamp(3rem, 5vw, 5.9rem)/1.02 Circe, sans-serif;
-    letter-spacing: -.025em;
+  .headline { grid-column: 1/-1 }
+  .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: clamp(.72rem,.85vw,.88rem); font-weight: 600; letter-spacing: .14em; text-transform: uppercase }
+  .eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: #d2e1b6 }
+  h1 { margin: .2em 0 0 -.035em; font: 300 clamp(3.7rem, 6.25vw, 7.6rem)/.99 Circe, sans-serif; letter-spacing: -.045em; text-shadow: 0 2px 20px rgb(14 28 18 / 18%) }
+  .plaque {
+    justify-self: start; max-width: 39rem; padding: clamp(1.1rem, 1.7vw, 1.7rem) clamp(1.3rem, 2vw, 2rem);
+    color: #172e22; background: #eeeee4; border: 1px solid rgb(255 255 255 / 48%); border-radius: 4px;
   }
-  .lead { max-width: 35ch; font-size: clamp(1.06rem, 1.35vw, 1.38rem); line-height: 1.42 }
-  .visit {
-    display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-    padding: .8rem 1.35rem; min-height: 48px; margin-top: 1.4rem;
-    border-radius: 2rem; background: var(--forest); color: white; font-weight: 400;
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media (min-width: 761px) {
+      .plaque {
+        --action-bg: #f4f3e9; --action-text: #1b3829; --action-hover: #dee9ce;
+        color: #fffdf3; border-color: rgb(246 244 222 / 42%);
+        background: linear-gradient(120deg, rgb(34 54 39 / 65%), rgb(19 34 25 / 48%));
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 .5rem 2.5rem rgb(10 26 19 / 9%);
+      }
+    }
   }
-  .visit:hover { background: #204531 }
-  .credit {
-    position: absolute; bottom: clamp(16px, 2vw, 32px); right: clamp(16px, 2vw, 32px);
-    display: inline-flex; align-items: center; gap: .7rem;
-    padding: .5rem .8rem .5rem .5rem; background: var(--cream); color: var(--forest);
-  }
-  .credit img { width: 44px; height: 44px; border-radius: 50% }
+  .lead { max-width: 48ch; font-size: clamp(1.04rem,1.2vw,1.24rem); line-height: 1.4 }
+  .visit { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 44px; margin-top: .95rem; padding: .68rem 1.3rem; border-radius: 2rem; background: var(--action-bg, #2c5845); color: var(--action-text, white) }
+  .visit:hover { background: var(--action-hover, #204531) }
+  .credit { display: inline-flex; align-items: center; gap: .65rem; justify-self: end; text-shadow: 0 1px 5px #142419 }
+  .credit img { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 60%) }
   .credit strong, .credit small { display: block }
   .credit strong { font-size: 1rem; font-weight: 600 }
-  .credit small { font-size: .85rem }
-
-  :global(html[data-cover="spread"]) .cover { grid-template-columns: 1fr 1.04fr; align-items: stretch }
-  :global(html[data-cover="spread"]) .garden-photo { position: relative; grid-area: 1/2; min-width: 0 }
-  :global(html[data-cover="spread"]) .garden-photo img { position: absolute; object-position: 65% 50% }
-  :global(html[data-cover="spread"]) .copy {
-    grid-area: 1/1; align-self: center; max-width: none; margin: 0;
-    padding: clamp(28px, 4vw, 72px); background: transparent; backdrop-filter: none; color: var(--cream);
+  .credit small { font-size: .87rem }
+  @media (min-width: 761px) {
+    :global(html[data-cover="spread"]) .cover-inner { grid-template-columns: 1.2fr 1fr }
+    :global(html[data-cover="spread"]) .headline { grid-column: 1; align-self: center }
+    :global(html[data-cover="spread"]) .plaque { justify-self: end }
+    :global(html[data-cover="spread"]) .credit { grid-column: 2 }
   }
-  :global(html[data-cover="spread"]) :is(h1, .eyebrow) { color: var(--cream) }
-  :global(html[data-cover="spread"]) .visit { background: var(--cream); color: var(--forest) }
-  :global(html[data-cover="spread"]) .visit:hover { background: #e4ebdf }
-
   @media (prefers-reduced-motion: no-preference) {
-    .copy { animation: enter .8s ease-out both }
-    @keyframes enter { from { opacity: .8; transform: translateY(12px) } to { opacity: 1; transform: none } }
+    .garden-photo img { animation: garden-settle 1.8s cubic-bezier(.2,.68,.3,1) }
+    .headline, .plaque { animation: settle-up .8s cubic-bezier(.22,.7,.25,1) backwards }
+    .plaque { animation-delay: .12s }
+    .visit span { transition: transform .25s ease }
+    .visit:is(:hover,:focus-visible) span { transform: translate(2px,-2px) }
+    @keyframes garden-settle { from { transform: scale(1.045) } to { transform: none } }
+    @keyframes settle-up { from { opacity: .35; transform: translateY(.9rem) } to { opacity: 1; transform: none } }
   }
   @media (max-width: 760px) {
-    .cover, :global(html[data-cover="spread"]) .cover {
-      grid-template-columns: 1fr; grid-template-rows: auto auto; min-height: 0;
-      margin-inline: 12px; background: transparent;
-    }
-    .garden-photo, :global(html[data-cover="spread"]) .garden-photo {
-      position: relative; grid-area: 1/1; height: clamp(245px, 60vw, 390px); z-index: 0;
-    }
-    .copy, :global(html[data-cover="spread"]) .copy {
-      position: relative; grid-area: 2/1; width: auto; max-width: none;
-      margin: -30px 12px 0; padding: 24px 20px 26px;
-    }
-    h1 { font-size: clamp(2.5rem, 8.5vw, 3.7rem) }
-    .credit { top: 12px; left: 12px; right: auto; bottom: auto; gap: .5rem }
+    .cover { grid-template-columns: minmax(0,1fr); min-height: 0; background: #f5f3f0 }
+    .cover-inner { display: contents }
+    .garden-photo, .headline { grid-area: 1/1 }
+    .garden-photo { position: relative; height: clamp(22rem, 57svh, 34rem); z-index: 0 }
+    .garden-photo::after { background: linear-gradient(180deg,rgb(10 26 19 / 66%),transparent 30%), linear-gradient(0deg,rgb(8 24 15 / 73%),transparent 57%) }
+    .headline { position: relative; align-self: end; padding: 0 var(--gutter) 1.7rem }
+    .eyebrow { font-size: .68rem; gap: .6rem; letter-spacing: .115em }
+    .eyebrow::before { width: 1.6rem }
+    h1 { font-size: clamp(2.9rem, 8.5vw, 4.1rem) }
+    .plaque { grid-row: 2; padding: 1.35rem var(--gutter) 0; border: 0; border-radius: 0; background: transparent }
+    .credit { grid-row: 3; justify-self: start; padding: 1.15rem var(--gutter) 1.6rem; color: #2c5845; text-shadow: none }
     .credit img { width: 36px; height: 36px }
-    .credit small { font-size: .76rem }
-    :global(html[data-cover="spread"]) .copy { margin: 0; background: var(--forest) }
-    .visit { font-size: .99rem; gap: .75rem; padding-inline: 1.1rem }
   }
 </style>

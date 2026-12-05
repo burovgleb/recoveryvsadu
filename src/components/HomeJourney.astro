@@ -4,7 +4,7 @@ import GardenFilm from './GardenFilm.astro';
 ---
 
 <section id="willow" class="wrap story" aria-labelledby="willow-title">
-  <div class="story-copy">
+  <div class="story-copy" data-reveal>
     <h2 id="willow-title">Ива за окном</h2>
     <p>Когда Даша Бурова с семьёй обустраивала сад, дикую иву советовали убрать. Семья настояла, чтобы дерево оставили. Прошли годы, а посаженные тогда крупномеры так и не догнали иву. Теперь её крона образует верхний ярус сада. Семья видит её из гостиной, а для птиц она стала укрытием.</p>
     <blockquote>
@@ -19,7 +19,7 @@ import GardenFilm from './GardenFilm.astro';
 
 <section id="journey" class="journey" aria-labelledby="journey-title">
   <div class="wrap">
-    <div class="journey-head">
+    <div class="journey-head" data-reveal>
       <h2 id="journey-title">Как сохранить «вашу иву»?</h2>
       <p>Куда уходит дождевая вода? Какие места пересохнут, если проложить дренаж? На одном из выездов мы предложили сохранить русло ручья и устроить у него дождевой сад с местом для прогулок. Такие решения стоит обсудить до выравнивания участка.</p>
     </div>
@@ -29,7 +29,7 @@ import GardenFilm from './GardenFilm.astro';
         <p>В Приветнинском мы увидели на одном участке два разных грунта. Через естественную супесь вода уходила легко, а в уплотнённый привозной суглинок впитывалась медленно. Для этой земли мы предложили рыхление и мульчирование щепой, чтобы влага и воздух доходили до корней.</p>
         <p>После выезда вы получаете брошюру с фотографиями, выводами и порядком работ для вашей земли. С ней можно обсудить со строителями, где пройдёт техника, какие места нужно оградить и что лучше отложить. Анализ можно заказать отдельно.</p>
       </div>
-      <figure>
+      <figure data-reveal="image">
         <img src={media('field-soil.webp')} width="960" height="720" loading="lazy" alt="Поверхность участка и комья грунта крупным планом" />
         <figcaption>Приветнинское. Полевые фотографии из брошюры по анализу территории.</figcaption>
       </figure>
@@ -38,7 +38,7 @@ import GardenFilm from './GardenFilm.astro';
       <section>
         <h3>Проектирование сада</h3>
         <p>Если вы решите продолжить, мы соединяем выводы анализа с тем, как ваша семья хочет жить в саду. В «Саду радости» семье было важно собираться у огня и сохранять уединение. Так в проекте появилась площадка для очага среди посадок, которые прикрывают её от соседей и пропускают свет.</p>
-        <figure>
+        <figure data-reveal="image">
           <img src={media('joy-garden-hearth.webp')} width="1100" height="735" loading="lazy" alt="Проект площадки с очагом и креслами среди светлых посадок" />
           <figcaption>Визуализация «Сада радости». Katya Redko и RECOVERY* × VSADU.</figcaption>
         </figure>
@@ -46,7 +46,7 @@ import GardenFilm from './GardenFilm.astro';
       <section>
         <h3>Реализация</h3>
         <p>После согласования проекта выходим на участок. До дорожек и посадок нужно проложить подземные коммуникации и оставить доступ к оборудованию. В «Саду радости» этот этап уже можно увидеть на площадке.</p>
-        <figure>
+        <figure data-reveal="image">
           <img src={media('joy-garden-work.webp')} width="1080" height="720" loading="lazy" alt="Траншея вдоль стены дома и рука мастера у открытого шкафа с трубками" />
           <figcaption>«Сад радости» во время работ. Кадры с площадки.</figcaption>
         </figure>
@@ -81,12 +81,6 @@ import GardenFilm from './GardenFilm.astro';
   .journey figcaption { margin-top: .55rem; color: #506559; line-height: 1.4 }
   .next > section { display: flex; flex-direction: column; border-top: 1px solid #94aa94; padding-top: 1.2rem }
   .next figure { padding-top: 1.3rem; margin-top: auto }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .journey figure img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85% }
-      @keyframes rise { from { transform: translateY(.6rem) } to { transform: none } }
-    }
-  }
   @media (max-width: 760px) {
     .story, .journey-head, .analysis, .next { grid-template-columns: 1fr }
     .journey-head, .analysis { gap: 1.2rem }

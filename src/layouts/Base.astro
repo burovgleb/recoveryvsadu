@@ -22,15 +22,26 @@ const contactTarget = home ? '#visit' : local('#visit');
   <link rel="preload" href={media('circe-400.woff2')} as="font" type="font/woff2" crossorigin />
   <style is:inline set:html={([300,400,600,800].map(w => `@font-face{font-family:Circe;src:url("${media('circe-'+w+'.woff2')}") format("woff2");font-style:normal;font-weight:${w};font-display:swap}`)).join('')} />
   <slot name="head" />
+  {home && <script is:inline>
+    (() => {
+      const updateHeader = () => document.documentElement.toggleAttribute('data-over-cover', window.scrollY < 64);
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('pageshow', updateHeader);
+    })();
+  </script>}
 </head>
 <body class:list={[{home}]}>
   <a class="skip" href="#main">К содержанию</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную"><img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" /></a>
+      <a class="wordmark" href={local()} aria-label="RECOVERY × VSADU — на главную">
+        <img src={media('brand.svg')} width="1273" height="79" alt="RECOVERY* × VSADU" />
+        {home && <img class="wordmark-light" src={media('brand-light.svg')} width="933" height="58" alt="" />}
+      </a>
       <nav class="wide-nav" aria-label="Главное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}</nav>
       <a class="header-contact" href={contactTarget}>Обсудить участок</a>
-      <details class="mobile-menu"><summary>Меню <span aria-hidden="true">☰</span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
+      <details class="mobile-menu"><summary aria-label="Меню"><span class="menu-label">Меню</span><span class="menu-icon" aria-hidden="true"></span></summary><nav aria-label="Мобильное меню">{nav.map(([label,path])=><a href={local(path)} aria-current={section===path?'page':undefined}>{label}</a>)}{!home && <a href={contactTarget}>Обсудить участок</a>}<a href="#contacts">Контакты</a></nav></details>
     </div>
   </header>
   <main id="main"><slot /></main>
@@ -41,6 +52,16 @@ const contactTarget = home ? '#visit' : local('#visit');
     </div><div class="foot-base"><a class="wordmark" href={local()}><img src={media('brand-light.svg')} width="933" height="58" loading="lazy" alt="RECOVERY* × VSADU" /></a><a href={local('events/')}>События</a><a href={local('blog/')}>Журнал</a><a href={local('policy/')}>Конфиденциальность</a></div></div>
   </footer>
   <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const reveals = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in-view');
+          reveals.unobserve(entry.target);
+        }
+      }, { rootMargin: '0px 0px -12px' });
+      document.querySelectorAll('[data-reveal]').forEach(element => reveals.observe(element));
+    }
     document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach(menu => {
       menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {menu.open = false;}));
       document.addEventListener('keydown', e => {if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary')?.focus(); }});
