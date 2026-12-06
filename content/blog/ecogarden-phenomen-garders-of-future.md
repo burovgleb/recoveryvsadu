@@ -25,7 +25,7 @@ status: "published"
 
 <figure>
   <img src="../../media/ecogarden-history.webp" width="1220" height="720" loading="lazy" alt="Регулярный сад с геометрическим рисунком аллей" />
-  <figcaption>Регулярный сад с геометрическим рисунком аллей. <a href="https://static.tildacdn.com/tild6539-6666-4435-a561-643132646265/photo_2025-09-03_17-.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Регулярный сад с геометрическим рисунком аллей.</figcaption>
 </figure>
 
 Человечество тысячелетиями создаёт сады. Висячие сады Семирамиды, монастырские аптекарские огороды, японские дворики с камнями и мхами — всё это попытки найти гармонию с миром. Сад всегда был пространством тишины и восстановления духа. Он не был обуздан или покорен — он был обжитым и уютным.
@@ -56,7 +56,7 @@ status: "published"
 
 <figure>
   <img src="../../media/ecogarden-holzer.webp" width="785" height="900" loading="lazy" alt="Зепп Хольцер в саду" />
-  <figcaption>Зепп Хольцер в саду. <a href="https://static.tildacdn.com/tild6637-3762-4366-b434-303638326665/photo_2025-09-03_17-.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Зепп Хольцер в саду.</figcaption>
 </figure>
 
 <div class="portrait-copy">
@@ -78,7 +78,7 @@ status: "published"
 
 <figure>
   <img src="../../media/ecogarden-garden.webp" width="1280" height="853" loading="lazy" alt="Осенняя дорожка среди злаков в саду RECOVERY*" />
-  <figcaption>Осенняя дорожка среди злаков в саду RECOVERY*. <a href="https://static.tildacdn.com/tild3039-6137-4437-a363-393833326432/IMG_2960.JPG">Оригинал фотографии</a></figcaption>
+  <figcaption>Осенняя дорожка среди злаков в саду RECOVERY*.</figcaption>
 </figure>
 
 ## 5. RECOVERY* x VSADU: живые ландшафты будущего уже сегодня
@@ -96,11 +96,11 @@ status: "published"
 <div class="photo-pair">
 <figure>
   <img src="../../media/ecogarden-berries.webp" width="700" height="1050" loading="lazy" alt="Ягоды голубики на ветке" />
-  <figcaption>Ягоды голубики на ветке. <a href="https://static.tildacdn.com/tild3163-6365-4638-a633-333637386235/IMG_2953.JPG">Оригинал фотографии</a></figcaption>
+  <figcaption>Ягоды голубики на ветке.</figcaption>
 </figure>
 <figure>
   <img src="../../media/ecogarden-life.webp" width="1280" height="853" loading="lazy" alt="Вечерний вид на купольный дом из сада" />
-  <figcaption>Вечерний вид на купольный дом из сада. <a href="https://static.tildacdn.com/tild3264-6630-4536-b664-323237623233/photo_2025-09-03_17-.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Вечерний вид на купольный дом из сада.</figcaption>
 </figure>
 </div>
 

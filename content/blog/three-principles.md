@@ -30,7 +30,7 @@ status: "published"
 
 <figure>
   <img src="../../media/principles-layers.webp" width="1280" height="853" loading="lazy" alt="Вид с террасы на деревья и нижний ярус сада" />
-  <figcaption>Вид с террасы на деревья и нижний ярус сада. <a href="https://static.tildacdn.com/tild6166-3435-4136-b538-653431623934/199A3480.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Вид с террасы на деревья и нижний ярус сада.</figcaption>
 </figure>
 
 Это основа основ. Мы проектируем сад не как коллекцию отдельных растений, а как единый живой организм, где каждый элемент поддерживает другие.
@@ -48,11 +48,11 @@ status: "published"
 <div class="photo-pair">
 <figure>
   <img src="../../media/principles-watering.webp" width="700" height="1050" loading="lazy" alt="Лейка у края деревянной грядки" />
-  <figcaption>Лейка у края деревянной грядки. <a href="https://static.tildacdn.com/tild6430-6638-4934-a434-623335333331/199A3653.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Лейка у края деревянной грядки.</figcaption>
 </figure>
 <figure>
   <img src="../../media/principles-mulch.webp" width="700" height="1050" loading="lazy" alt="Работа с мульчей под посадками" />
-  <figcaption>Работа с мульчей под посадками. <a href="https://static.tildacdn.com/tild3663-3665-4639-b439-343664393264/199A4030.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Работа с мульчей под посадками.</figcaption>
 </figure>
 </div>
 
@@ -66,7 +66,7 @@ status: "published"
 
 <figure>
   <img src="../../media/principles-community.webp" width="1236" height="808" loading="lazy" alt="Гости сада у террасы" />
-  <figcaption>Гости сада у террасы. <a href="https://static.tildacdn.com/tild3533-6262-4562-b633-333333353637/CleanShot_2025-11-19.jpg">Оригинал фотографии</a></figcaption>
+  <figcaption>Гости сада у террасы.</figcaption>
 </figure>
 
 ### Для клиента:
